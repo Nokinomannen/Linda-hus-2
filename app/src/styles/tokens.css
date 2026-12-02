@@ -1,0 +1,71 @@
+/* Design tokens: colours and fonts, light and dark. Everything else reads these. */
+:root {
+  --bg: #f8f4ec;
+  --surface: #ffffff;
+  --text: #1b2733;
+  --muted: #5f6b76;
+  --line: #e6dfd2;
+  --accent: #1d6fa5;
+  --on-accent: #ffffff;
+  --high: #d2432f;
+  --medium: #b06a00;
+  --low: #1d6fa5;
+  --ok: #23845f;
+  --sea: #1d6fa5;
+  --coral: #e0533d;
+  --sun: #f0a92e;
+  --pine: #23845f;
+  --plum: #7b52c4;
+  --head-a: #12304b;
+  --head-b: #1d6fa5;
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1620;
+    --surface: #16212e;
+    --text: #e8edf2;
+    --muted: #9aa8b5;
+    --line: #26354a;
+    --accent: #5fb0e8;
+    --on-accent: #0b1a26;
+    --high: #ff8a76;
+    --medium: #f4b84f;
+    --low: #5fb0e8;
+    --ok: #5cd0a0;
+    --sea: #5fb0e8;
+    --coral: #ff8a76;
+    --sun: #f4b84f;
+    --pine: #5cd0a0;
+    --plum: #b796f2;
+    --head-a: #0b1f33;
+    --head-b: #15507c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1620;
+  --surface: #16212e;
+  --text: #e8edf2;
+  --muted: #9aa8b5;
+  --line: #26354a;
+  --accent: #5fb0e8;
+  --on-accent: #0b1a26;
+  --high: #ff8a76;
+  --medium: #f4b84f;
+  --low: #5fb0e8;
+  --ok: #5cd0a0;
+  --sea: #5fb0e8;
+  --coral: #ff8a76;
+  --sun: #f4b84f;
+  --pine: #5cd0a0;
+  --plum: #b796f2;
+  --head-a: #0b1f33;
+  --head-b: #15507c;
+  color-scheme: dark;
+}

@@ -1,0 +1,830 @@
+/* The house build's chrome ("Ett rum i taget", spec 2.12): the picture fills the screen and the
+   controls float over it on plaster plates. Its own tokens live here under .chrome; the global
+   tokens.css is not touched. There is no dark mode for the chrome. */
+
+@font-face {
+  font-family: 'Fraunces House';
+  src: url('../../../assets/fonts/fraunces-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans House';
+  src: url('../../../assets/fonts/source-sans-3-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans House';
+  src: url('../../../assets/fonts/source-sans-3-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- the page: one full-screen picture ---------- */
+.full {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  height: 100dvh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #e9e2d6;
+  --h-scale: 1;
+}
+.full.large { --h-scale: 1.2; }
+.full :global(.viewer) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+}
+.full :global(.viewer .canvas) {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  width: 100%;
+  touch-action: none;
+  border: 0;
+  border-radius: 0;
+  min-height: 0;
+}
+/* the toast sits above the dock, never under a finger at the edge */
+.full :global(.toast3d) {
+  bottom: 132px;
+  z-index: 45;
+  font: 600 calc(16px * var(--h-scale, 1))/1.3 'Source Sans House', system-ui, sans-serif;
+  padding: 10px 18px;
+  min-height: 48px;
+}
+.full :global(.toast3d .toast-action) { min-height: var(--h-btn, 48px); min-width: 72px; padding: 6px 16px; }
+/* the house build lays the message over its chrome, in the part of the picture left free (HouseChrome) */
+.toastZone { position: absolute; z-index: 50; height: 0; }
+.chrome > .toastZone { pointer-events: none; }
+/* (above the product's own rules for the toast, .viewer.docked-bar among them) */
+.full .chrome .toastZone :global(.toast3d) { position: absolute; left: 50%; bottom: 0; top: auto; z-index: auto; max-width: 100%; box-sizing: border-box; border-radius: 18px; text-align: center; justify-content: center; flex-wrap: wrap; row-gap: 6px; }
+.full .chrome .toastZone[data-at='top'] :global(.toast3d) { top: 0; bottom: auto; }
+.full :global(.viewer .hud) { top: 104px; left: 50%; transform: translateX(-50%); right: auto; max-width: min(560px, calc(100% - 48px)); font-size: calc(16px * var(--h-scale)); }
+/* the heading at the top says where she walks ("Du går i köket") */
+.full :global(.viewer .hud .hudline) { display: none; }
+.full :global(.viewer .hud:not(:has(> span:not(.hudline)))) { display: none; }
+/* the bar of a selected piece or surface stays beside a sheet, never under it */
+.full :global(.ctxbar.docked) { left: 24px; bottom: max(24px, calc(8px + var(--cover-b, 0px))); right: max(24px, calc(8px + var(--cover-r, 0px))); }
+/* below Hela huset and Ångra at the top left */
+.full :global(.ctxbar.docked[data-side="top"]) { top: calc(148px + 12px * (var(--h-scale, 1) - 1) * 10); }
+.full :global(.lost3d) { z-index: 70; }
+
+.chrome {
+  --h-plaster: #f6efe3;
+  --h-plate: color-mix(in srgb, #f6efe3 94%, transparent);
+  --h-ink: #2a2421;
+  --h-umber: #6b5d52;
+  --h-terracotta: #a84a31;
+  --h-olive: #5e6b3a;
+  --h-amber: #c98a1b;
+  --h-murbruk: #4a4038;
+  --h-line: #dccfbc;
+  --h-btn: 56px;
+  --h-gap: 8px;
+  --h-edge: max(24px, env(safe-area-inset-left, 0px) + 20px);
+  --h-edge-r: max(24px, env(safe-area-inset-right, 0px) + 20px);
+  --h-bottom: max(24px, env(safe-area-inset-bottom, 0px) + 20px);
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  color: var(--h-ink);
+  font: 400 calc(17px * var(--h-scale)) / 1.35 'Source Sans House', 'Source Sans 3', system-ui, -apple-system, sans-serif;
+}
+.chrome.large { --h-scale: 1.2; }
+@media (pointer: fine) {
+  .chrome { --h-btn: 48px; }
+}
+.chrome > * { pointer-events: auto; }
+.chrome button, .chrome [role='button'], .chrome label, .chrome input, .chrome select, .chrome summary {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.chrome :focus-visible {
+  outline: 3px solid var(--h-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--h-plaster);
+}
+
+/* ---------- plates and buttons ---------- */
+.plateBox {
+  background: var(--h-plate);
+  border: 1px solid var(--h-line);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 1px 3px rgb(42 36 33 / 0.12);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--h-btn);
+  min-width: 56px;
+  padding: 0 calc(16px * var(--h-scale));
+  border: 1px solid var(--h-line);
+  border-radius: 14px;
+  background: var(--h-plate);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 1px 3px rgb(42 36 33 / 0.12);
+  color: var(--h-ink);
+  font: 600 calc(17px * var(--h-scale)) / 1.15 'Source Sans House', 'Source Sans 3', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn :global(.icon) { flex: none; }
+.btn[aria-pressed='true'], .btn.on { background: var(--h-ink); border-color: var(--h-ink); color: #fff; }
+.primary { min-height: max(64px, var(--h-btn)); background: var(--h-terracotta); border-color: var(--h-terracotta); color: #fff; box-shadow: 0 1px 3px rgb(42 36 33 / 0.2); }
+.olive { background: var(--h-olive); border-color: var(--h-olive); color: #fff; }
+.quiet { background: transparent; border-color: transparent; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+.icon { padding: 0; width: max(56px, var(--h-btn)); }
+
+/* ---------- the top band ---------- */
+.topLeft {
+  position: absolute;
+  top: 16px;
+  left: var(--h-edge);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--h-gap);
+}
+.topLeft .row { display: flex; gap: var(--h-gap); }
+.topRight {
+  position: absolute;
+  top: 16px;
+  right: var(--h-edge-r);
+  display: flex;
+  gap: var(--h-gap);
+}
+.title {
+  position: absolute;
+  top: 16px;
+  /* in the middle of the part of the picture a sheet leaves free */
+  left: calc((100% - var(--cover-r, 0px)) / 2);
+  transform: translateX(-50%);
+  max-width: calc(100% - 640px);
+  min-width: 160px;
+  padding: 6px 18px;
+  text-align: center;
+  pointer-events: none;
+}
+.title strong {
+  display: block;
+  /* --fit: TopBar shrinks the name a step at a time when one word would not fit (never breaks it) */
+  font: 600 calc(28px * var(--h-scale) * var(--fit, 1)) / 1.15 'Fraunces House', Georgia, serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.title span { display: block; color: var(--h-umber); font-size: calc(15px * var(--h-scale)); }
+@media (max-width: 1000px) {
+  .title { max-width: calc(100% - 420px); }
+  .title strong { font-size: calc(24px * var(--h-scale) * var(--fit, 1)); }
+}
+/* portrait: the room's name takes the room left between the way back and Byt rum and
+   Inställningar (both keep their words), and wraps to two lines at a space when it is long. A word
+   is never broken: one too long for the box makes the name a step smaller instead (TopBar). */
+@media (orientation: portrait) {
+  .title { left: calc(var(--h-edge) + 176px * var(--h-scale)); right: calc(var(--h-edge-r) + 300px * var(--h-scale)); transform: none; max-width: none; min-width: 0; padding: 6px 10px; }
+  .title strong { white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: manual; text-overflow: clip; font-size: calc(22px * var(--h-scale) * var(--fit, 1)); }
+}
+.banner {
+  position: absolute;
+  top: 104px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 18px;
+  max-width: calc(100% - 48px);
+}
+.wholeRoom { position: absolute; top: 104px; left: calc((100% - var(--cover-r, 0px)) / 2); transform: translateX(-50%); }
+@keyframes chromeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- the dock ---------- */
+.dock {
+  position: absolute;
+  bottom: var(--h-bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  max-width: calc(100% - 48px);
+}
+
+/* ---------- the view pod ---------- */
+.pod {
+  position: absolute;
+  /* beside a sheet on the right, never under it */
+  right: calc(var(--h-edge-r) + var(--cover-r, 0px));
+  bottom: var(--h-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--h-gap);
+}
+.podRow { display: flex; align-items: center; gap: var(--h-gap); }
+.podLabel {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--h-plate);
+  color: var(--h-umber);
+  font-size: calc(15px * var(--h-scale));
+}
+
+/* ---------- the plan ---------- */
+.plan {
+  position: absolute;
+  left: var(--h-edge);
+  bottom: var(--h-bottom);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.plan svg { display: block; touch-action: manipulation; }
+/* a house of more than two floors: the floor tabs go on a second row instead of pushing the plan wider */
+.plan .tabs { display: flex; flex-wrap: wrap; gap: 6px; width: 0; min-width: 100%; }
+.plan .tabs .btn { flex: 1; min-width: 72px; }
+.planRoom { cursor: pointer; }
+.planRoom path { fill: #fffaf2; stroke: var(--h-umber); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.planRoom.here path { fill: var(--h-terracotta); stroke: var(--h-terracotta); }
+/* a room's name in the plan: on the room where it fits, else on a small plate; a tap on it goes to the room */
+.planLabel { cursor: pointer; }
+.planName { fill: var(--h-ink); font: 600 14px / 1 'Source Sans House', 'Source Sans 3', system-ui, sans-serif; pointer-events: none; }
+.planPlate { fill: var(--h-plaster); stroke: var(--h-umber); stroke-width: 1; }
+/* which way she looks, from the middle of her room */
+.planView { fill: #fffaf2; stroke: var(--h-ink); stroke-width: 1; stroke-linejoin: round; pointer-events: none; }
+.planDot { fill: var(--h-terracotta); stroke: #fffaf2; stroke-width: 2; pointer-events: none; }
+.planHit { cursor: pointer; }
+.planHit:focus { outline: none; }
+.planHit:focus-visible { stroke: var(--h-ink); stroke-width: 3; }
+.planRoom:focus { outline: none; }
+.planRoom:focus-visible path { stroke: var(--h-ink); stroke-width: 3; }
+.planHere { margin: 0; max-width: 210px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; color: var(--h-ink); font: 400 calc(15px * var(--h-scale)) / 1.25 'Source Sans House', system-ui, sans-serif; }
+.planHere strong { font-weight: 600; color: var(--h-terracotta); }
+.planRoom.pointed path { fill: #f7e3d9; stroke: var(--h-terracotta); stroke-width: 2; }
+.goDot { flex: none; align-self: center; width: 12px; height: 12px; border-radius: 3px; background: #f7e3d9; box-shadow: inset 0 0 0 2px var(--h-terracotta); }
+.hereDot { flex: none; align-self: center; width: 12px; height: 12px; border-radius: 3px; background: var(--h-terracotta); }
+@media (orientation: portrait) {
+  .plan, .pod { bottom: calc(var(--h-bottom) + 96px); }
+}
+
+/* ---------- Hela huset: the list of rooms ---------- */
+.list {
+  position: absolute;
+  top: 84px;
+  left: var(--h-edge);
+  bottom: var(--h-bottom);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: chromeIn 250ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) { .list { animation: none; } }
+@media (orientation: portrait) {
+  .list { top: auto; right: var(--h-edge-r); width: auto; height: 40%; bottom: 16px; }
+}
+.listHead { padding: 12px 16px 8px; }
+.listHead h2 { margin: 0 0 8px; font: 600 calc(24px * var(--h-scale)) / 1.15 'Fraunces House', Georgia, serif; }
+.tabs { display: flex; gap: 6px; }
+.tabs .btn { flex: 1; min-width: 0; padding: 0 8px; }
+.tabs .btn[aria-selected='true'] { background: var(--h-terracotta); border-color: var(--h-terracotta); color: #fff; }
+/* a house of more than two floors: every tab keeps its whole word, and the row breaks in two */
+.tabs[data-many] { flex-wrap: wrap; }
+.tabs[data-many] .btn { flex: 1 1 auto; white-space: nowrap; padding: 0 12px; }
+.listScroll { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.listBody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+/* the cards and headings keep their own height and the list scrolls (they never squeeze together) */
+.listBody > * { flex: none; }
+/* the cards of a floor fit in the list on an iPad: a room card is a finger high, not more */
+.listBody > .card { min-height: max(56px, var(--h-btn)); padding: 6px 12px; }
+.listBody > .card svg { width: 36px; height: 36px; }
+.listBody > .card .what strong { line-height: 1.15; }
+/* something below: a soft fade at the foot of the list (taps go through it) and "Fler rum" in the footer */
+.moreFade { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; pointer-events: none; background: linear-gradient(to bottom, rgb(246 239 227 / 0), rgb(246 239 227 / 0.95)); }
+.footRow { display: flex; gap: 8px; }
+.footRow > .btn { flex: 1; min-width: 0; }
+.listFoot .footRow > .moreBtn { flex: none; width: auto; gap: 8px; padding: 0 12px; white-space: nowrap; }
+.down { flex: none; width: 9px; height: 9px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+/* portrait: the cards in two columns, so a floor's rooms show in the short list */
+@media (orientation: portrait) {
+  .listBody { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 8px; }
+  .listBody > :not(.card) { grid-column: 1 / -1; }
+}
+.listFoot { padding: 10px 16px 14px; border-top: 1px solid var(--h-line); display: flex; flex-direction: column; gap: 8px; }
+.listFoot .btn { width: 100%; }
+.group { margin: 10px 0 2px; color: var(--h-umber); font-size: calc(15px * var(--h-scale)); font-weight: 600; }
+.note { margin: 0; color: var(--h-umber); font-size: calc(15px * var(--h-scale)); }
+.calm { padding: 10px 12px; border-radius: 12px; background: #fffaf2; border: 1px solid var(--h-line); display: flex; flex-direction: column; gap: 8px; font-size: calc(15px * var(--h-scale)); }
+.calm .btn, .listFoot .btn { white-space: normal; text-align: center; padding-top: 6px; padding-bottom: 6px; }
+/* portrait: the banner is one short line and its button, so more rooms show in the short list */
+@media (orientation: portrait) {
+  .calm { flex-direction: row; align-items: center; padding: 8px 10px; }
+  .calm p { flex: 1; font-size: calc(15px * var(--h-scale)); }
+  .calm .btn { flex: none; max-width: 52%; }
+}
+.calm p { margin: 0; }
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 14px;
+  border: 1px solid var(--h-line);
+  border-radius: 12px;
+  background: #fffaf2;
+  color: var(--h-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.card.short { min-height: 64px; }
+.card.lit { border-color: var(--h-terracotta); box-shadow: inset 0 0 0 2px var(--h-terracotta); }
+.card.here { background: #f7e3d9; border-color: var(--h-terracotta); }
+.card svg { flex: none; }
+.card .what { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+/* a long name wraps to a second line rather than being cut off */
+.card .what strong { font: 600 calc(20px * var(--h-scale)) / 1.2 'Fraunces House', Georgia, serif; overflow-wrap: anywhere; }
+.card .what span { color: var(--h-umber); font-size: calc(15px * var(--h-scale)); }
+.card .tag { color: var(--h-terracotta); font-weight: 600; font-size: calc(15px * var(--h-scale)); }
+.card path { fill: #fffaf2; stroke: var(--h-umber); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.card.here path { fill: var(--h-terracotta); }
+
+/* ---------- sheets ---------- */
+.sheet {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  animation: sheetIn 250ms ease-out both;
+}
+.sheet.right { top: 12px; right: 12px; bottom: 12px; width: var(--sheet-w, 420px); max-width: calc(100% - 24px); }
+.sheet.bottom { left: 12px; right: 12px; bottom: 12px; height: var(--sheet-h, 55%); max-height: calc(100% - 24px); animation-name: sheetUp; }
+@keyframes sheetIn { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+.sheetHead { display: flex; align-items: center; gap: 12px; padding: 12px 12px 10px 20px; border-bottom: 1px solid var(--h-line); }
+.sheetHead h2 { flex: 1; margin: 0; font: 600 calc(24px * var(--h-scale)) / 1.15 'Fraunces House', Georgia, serif; }
+.sheetBody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 20px 20px; }
+/* the old panels inside a sheet (WP3 and WP4 replace them): readable and roomy */
+.sheetBody :global(.editpanel) { font-size: calc(16px * var(--h-scale)); }
+.sheetBody :global(button), .sheetBody :global(select) { min-height: 44px; }
+/* every button in them is a finger's size (56 × 44), the swatches and the small links too */
+.sheetBody :global(button) { min-width: 56px; }
+.sheetBody :global(input:not([type='checkbox']):not([type='radio']):not([type='range'])) { min-height: 44px; font-size: 17px; }
+.sheetBody :global(summary) { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* ---------- Inställningar ---------- */
+.sec { margin: 0 0 18px; }
+.sec h3 { margin: 0 0 8px; font: 600 calc(20px * var(--h-scale)) / 1.2 'Fraunces House', Georgia, serif; }
+.light { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.light .btn { flex-direction: column; gap: 0; min-height: 64px; padding: 6px 4px; min-width: 0; }
+.light .btn small { font-weight: 400; font-size: calc(14px * var(--h-scale)); }
+.setRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--h-line); }
+.setRow:last-child { border-bottom: 0; }
+.setRow > span { flex: 1; }
+/* off: a darker track with an edge; on: olive. The knob's side says it too */
+.switch { appearance: none; -webkit-appearance: none; flex: none; width: 64px; height: 44px; margin: 0; border-radius: 22px; background: #b3a594; box-shadow: inset 0 0 0 2px var(--h-umber); position: relative; cursor: pointer; }
+.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); transition: transform 150ms ease; }
+.switch:checked { background: var(--h-olive); box-shadow: inset 0 0 0 2px var(--h-olive); }
+.switch:checked::after { transform: translateX(20px); }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.stack .btn { justify-content: flex-start; width: 100%; }
+.slider { width: 100%; height: 44px; accent-color: var(--h-terracotta); }
+.field { display: flex; gap: 8px; }
+.field input[type='text'] { flex: 1; min-height: 48px; padding: 0 12px; border: 1px solid var(--h-line); border-radius: 10px; font: inherit; font-size: 17px; }
+.chrome select { min-height: 48px; font: inherit; border-radius: 10px; border: 1px solid var(--h-line); background: #fffaf2; padding: 0 10px; }
+/* a part that opens: a row that looks like a button, with a chevron that turns when it is open */
+.more > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid var(--h-line);
+  border-radius: 14px;
+  background: var(--h-plate);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 1px 3px rgb(42 36 33 / 0.12);
+  cursor: pointer;
+  font: 600 calc(17px * var(--h-scale)) / 1.2 'Source Sans House', 'Source Sans 3', system-ui, sans-serif;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 3px solid var(--h-ink);
+  border-bottom: 3px solid var(--h-ink);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 150ms ease;
+}
+.more[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+.more[open] > summary { margin-bottom: 10px; }
+@media (prefers-reduced-motion: reduce) { .more > summary::after { transition: none; } }
+.foot { color: var(--h-umber); font-size: calc(15px * var(--h-scale)); border-top: 1px solid var(--h-line); padding-top: 12px; }
+.foot p { margin: 0 0 6px; }
+.foot :global(#save-state) { font: inherit !important; color: inherit; padding: 0 !important; }
+.credit { font-size: 12px; }
+.ask { padding: 12px; border-radius: 12px; background: #fff3e8; border: 1px solid var(--h-terracotta); display: flex; flex-direction: column; gap: 8px; }
+.changes { margin: 0; padding-left: 20px; }
+.howto { margin: 0; padding-left: 22px; }
+.howto li { margin-bottom: 4px; }
+
+/* ---------- Välkommen and the tips ---------- */
+.welcome {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h-bottom) + 24px);
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 48px));
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.welcome h2 { margin: 0; font: 600 calc(32px * var(--h-scale)) / 1.1 'Fraunces House', Georgia, serif; }
+.welcome p { margin: 0; }
+.tip {
+  position: absolute;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(560px, calc(100% - 48px));
+  padding: 10px 10px 10px 18px;
+}
+.tip p { margin: 0; }
+.tipHus { left: auto; right: var(--h-edge-r); transform: none; top: 88px; }
+@media (orientation: portrait) { .tipHus { left: 50%; right: auto; transform: translateX(-50%); } }
+.finger { flex: none; width: 40px; height: 28px; position: relative; }
+.finger::after { content: ''; position: absolute; top: 6px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--h-terracotta); opacity: 0.8; animation: finger 2s ease-in-out infinite; }
+@keyframes finger { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(20px); } }
+@media (prefers-reduced-motion: reduce) { .finger::after { animation: none; left: 12px; } }
+
+/* ---------- name plates in Hela huset ---------- */
+.plates { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.nameplate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  min-height: 48px;
+  min-width: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--h-line);
+  border-radius: 12px;
+  background: var(--h-plaster);
+  box-shadow: inset 0 0 0 3px var(--h-plaster), inset 0 0 0 4px rgb(168 74 49 / 0.55), 0 2px 6px rgb(42 36 33 / 0.18);
+  color: var(--h-ink);
+  font: 600 calc(18px * var(--h-scale)) / 1 'Fraunces House', Georgia, serif;
+  white-space: nowrap;
+  cursor: pointer;
+  visibility: hidden;
+  will-change: transform;
+}
+.nameplate.lit { background: var(--h-terracotta); color: #fff; }
+
+/* ---------- plates in the picture (WP1): "Gå till hallen", the stair, the blink ---------- */
+.plate {
+  position: absolute;
+  z-index: 35;
+  min-height: 56px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid #a84a31;
+  background: #f6efe3;
+  color: #2a2421;
+  font: 600 17px / 1.2 'Source Sans House', system-ui, -apple-system, sans-serif;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 4px 14px rgba(43, 39, 34, 0.2);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.blink {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: #f3ece0;
+  animation: blink 300ms ease-in-out both;
+}
+/* a later visit, back in her room: the picture comes up once the walls in front are down */
+.reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: #f3ece0;
+  animation: reveal 450ms ease-out 150ms both;
+}
+@keyframes reveal { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .reveal { animation-duration: 150ms; animation-delay: 0ms; } }
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.saved { position: absolute; top: 104px; right: calc(var(--h-edge-r) + var(--cover-r, 0px)); padding: 8px 18px; color: var(--h-umber); font-weight: 600; pointer-events: none; }
+.measure { position: absolute; top: 104px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; }
+.credits { position: absolute; right: var(--h-edge-r); bottom: 1px; font-size: 11px; line-height: 14px; color: var(--h-umber); white-space: nowrap; pointer-events: auto; }
+.credits :global(.map-attribution), .foot :global(.map-attribution) { position: static; margin: 0; padding: 0; background: none; border-radius: 0; font-size: 11px; line-height: 14px; color: var(--h-umber); }
+.credits a { color: inherit; }
+/* until WP3's selection dock: the bar of the selected piece takes the bottom, the plan and the pod move up over it */
+.full :global(.ctxbar) { z-index: 32; }
+.chrome[data-sel] .plan, .chrome[data-sel] .pod { bottom: calc(var(--h-bottom) + var(--dock-h, 132px) + 12px); }
+/* a sheet on the right covers Byt rum and Inställningar: they are not left to show through it */
+.chrome[data-cover="right"] .topRight { visibility: hidden; }
+/* beside a sheet the message of the moment takes the top: "Sparat" steps down under it */
+.chrome[data-cover="right"] .saved { top: 168px; }
+
+/* ---------- furnishing in a room (WP3) ---------- */
+.danger { color: #8f2f1c; }
+.btn.big { min-height: max(56px, var(--h-btn)); }
+.divider { flex: none; width: 1px; align-self: stretch; margin: 6px 0; background: var(--h-line); }
+.gap { flex: 1 1 24px; min-width: 24px; }
+/* the selection dock: one plate along the bottom, beside a sheet on the right, never under it */
+.selDock {
+  position: absolute;
+  z-index: 33;
+  left: var(--h-edge);
+  right: calc(var(--h-edge-r) + var(--cover-r, 0px));
+  bottom: max(var(--h-bottom), calc(8px + var(--cover-b, 0px)));
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+}
+.selHead { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.selName { flex: none; font: 600 calc(20px * var(--h-scale)) / 1.15 'Fraunces House', Georgia, serif; }
+.selSize { flex: none; color: var(--h-umber); font-size: calc(15px * var(--h-scale)); white-space: nowrap; }
+.selHint { flex: 1; min-width: 0; margin: 0; color: var(--h-ink); font-size: calc(15px * var(--h-scale)); line-height: 1.25; }
+.selHead .done { margin-left: auto; }
+/* every row of the dock is as tall as the tallest (the swatches with their names), so the dock, its
+   Klar, and the plan and the pod above it stay where they are when she opens Byt or Färg */
+.selRow { display: flex; align-items: center; gap: var(--h-gap); min-width: 0; flex-wrap: nowrap; min-height: calc(76px * var(--h-scale)); }
+.selRow.scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.moreAt { position: relative; display: inline-flex; }
+.pieceMore {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  min-width: 290px;
+}
+.pieceMore .btn { justify-content: flex-start; width: 100%; }
+.swapRow { flex-wrap: nowrap; align-items: center; }
+.swapTiles { flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior: contain; }
+.swapTiles button { min-height: 56px; }
+.colourRow { align-items: center; }
+.colourRow > * { flex: none; }
+.colourRow > .swatches { flex: 1 1 auto; }
+.seg { display: inline-flex; gap: 4px; }
+.swatches { display: flex; gap: 8px; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
+/* Fler färger's list: up from the button at the row's right end */
+.pieceMore.colourMore { left: auto; right: 0; min-width: 220px; }
+.selHintRow { display: flex; align-items: center; gap: var(--h-gap); }
+.selHintRow .selHint { flex: 1; }
+.swatch {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  flex: none; min-width: 64px; min-height: 64px; padding: 4px 3px; box-sizing: border-box; border: 1px solid transparent; border-radius: 12px;
+  background: transparent; color: var(--h-ink); font: 400 calc(14px * var(--h-scale)) / 1.1 'Source Sans House', system-ui, sans-serif; cursor: pointer;
+}
+.swatch .chip { width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(42 36 33 / 0.25); }
+/* "Som förut": the colour it had, with a small curved arrow back */
+.beforeChip { position: relative; }
+.beforeChip::after { content: '\21BA'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; color: rgb(42 36 33 / 0.75); text-shadow: 0 0 3px #fffaf2; }
+.swatch[aria-pressed='true'] { border-color: var(--h-ink); background: #fffaf2; }
+.swatch[aria-pressed='true'] .chip { box-shadow: 0 0 0 3px var(--h-plaster), 0 0 0 5px var(--h-ink); }
+.quietBtn { background: transparent; }
+.extra { display: inline-flex; gap: 8px; }
+.own { gap: 10px; }
+.own input { width: 40px; height: 32px; border: 0; padding: 0; background: none; }
+/* the empty room's card, low in the picture above the dock */
+.emptyRoom {
+  position: absolute;
+  left: calc((100% - var(--cover-r, 0px)) / 2);
+  transform: translateX(-50%);
+  bottom: calc(var(--h-bottom) + max(64px, var(--h-btn)) + 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  box-sizing: border-box;
+  text-align: center;
+}
+.emptyRoom p { margin: 0; font: 600 calc(20px * var(--h-scale)) / 1.2 'Fraunces House', Georgia, serif; }
+.emptyBtns { display: flex; gap: 10px; flex-wrap: nowrap; justify-content: center; }
+.emptyBtns .btn { min-height: var(--h-btn); }
+/* landscape and the laptop: one low line right above the dock, so the room keeps its floor in sight
+   (the room is lifted over it by the lens shift, Studio) */
+@media (orientation: landscape) {
+  .emptyRoom { flex-direction: row; gap: 16px; padding: 8px 8px 8px 20px; bottom: calc(var(--h-bottom) + max(64px, var(--h-btn)) + 28px); }
+}
+/* portrait: low, between the plan and the pod, the two ways to begin one above the other */
+@media (orientation: portrait) {
+  .emptyRoom { left: calc(24px + 226px + 12px); right: calc(24px + 190px + 12px); transform: none; width: auto; max-width: none; bottom: calc(var(--h-bottom) + 96px); }
+  .emptyBtns { flex-direction: column; align-self: stretch; }
+  .emptyBtns .btn { white-space: normal; }
+}
+/* "Gillar du förslaget?" in place of the dock */
+.furnishStrip {
+  position: absolute;
+  z-index: 33;
+  left: calc((100% - var(--cover-r, 0px)) / 2);
+  transform: translateX(-50%);
+  bottom: var(--h-bottom);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 18px;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.stripQ { font: 600 calc(20px * var(--h-scale)) / 1.2 'Fraunces House', Georgia, serif; margin-right: 6px; }
+.stylePick { position: absolute; bottom: calc(100% + 10px); right: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px; min-width: 260px; }
+.stylePick .btn { justify-content: flex-start; }
+/* the Lägg till sheet */
+.sheetTabs { display: flex; gap: 6px; padding: 10px 20px 0; }
+.sheetTabs .btn { flex: 1; min-width: 0; padding: 0 8px; }
+.sheetTabs .btn[aria-selected='true'] { background: var(--h-terracotta); border-color: var(--h-terracotta); color: #fff; }
+.searchRow { padding: 10px 20px 4px; }
+.search { box-sizing: border-box; width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid var(--h-line); border-radius: 12px; background: #fffaf2; color: var(--h-ink); font: 400 calc(17px * var(--h-scale)) / 1.2 'Source Sans House', system-ui, sans-serif; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); grid-auto-rows: minmax(120px, auto); gap: 8px; }
+@media (pointer: fine) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+.tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-width: 112px; min-height: 120px; padding: 10px 6px; border: 1px solid var(--h-line); border-radius: 12px;
+  background: #fffaf2; color: var(--h-ink); cursor: pointer; text-align: center;
+}
+.tilePic { display: flex; align-items: center; justify-content: center; height: 54px; color: var(--h-umber); }
+.tilePic svg { width: 76px; height: 54px; }
+.tileName { font: 600 calc(17px * var(--h-scale)) / 1.15 'Source Sans House', system-ui, sans-serif; overflow-wrap: anywhere; }
+.furnishCard { background: #f7e3d9; border-color: var(--h-terracotta); }
+.groupRow { min-height: 72px; }
+.allBtn { justify-content: space-between; width: 100%; }
+.chev { flex: none; width: 10px; height: 10px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(-45deg); }
+.backBtn { align-self: flex-start; }
+.pieceList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pieceRow { width: 100%; justify-content: flex-start; }
+/* the sheet's own buttons keep the chrome's size (the sheet's 44 px is for the old panels inside it) */
+.sheetBody .btn { min-height: var(--h-btn); }
+.sheetBody .tile { min-height: 120px; }
+.rule { width: 100%; height: 1px; margin: 16px 0 8px; border: 0; background: var(--h-line); }
+.emptyBtn { margin-top: 8px; }
+/* the selection dock in portrait: Ta bort beside Klar at the top, the size and the hint on their own lines */
+@media (orientation: portrait) {
+  /* the hint has its own line, kept even when it is empty */
+  p.selHint { min-height: calc(2 * 1.25em); }
+  .selHead { flex-wrap: wrap; }
+  .selHead .selName { flex: 1; }
+  .selHead .selSize { order: 10; flex-basis: 100%; }
+}
+.full :global(.toast3d.sticky) { animation: toastIn 250ms ease-out both; }
+@keyframes toastIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- colours, outside, terrace and walking (WP4) ---------- */
+/* the paint dock: the selection dock's plate, with tabs in row 1 */
+.paintTabs .btn[aria-selected='true'] { background: var(--h-terracotta); border-color: var(--h-terracotta); color: #fff; }
+.paintTabs { flex: none; flex-wrap: wrap; }
+.paintTabsRow { flex-wrap: wrap; }
+.paintTabsRow .paintTabs { flex: 1 1 auto; }
+/* "Fler färger": named rows, tall enough for a finger, the list scrolling when long */
+.namedList { max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain; }
+.namedRow { justify-content: flex-start; gap: 12px; width: 100%; }
+.namedRow .chip { flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(42 36 33 / 0.25); }
+.namedRow[aria-pressed='true'] { border-color: var(--h-ink); }
+/* walking: the four buttons at the bottom right, each with its word */
+.walkPad {
+  position: absolute;
+  z-index: 32;
+  right: var(--h-edge-r);
+  bottom: var(--h-bottom);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(max(64px, var(--h-btn)), auto));
+  gap: 8px;
+  padding: 8px;
+}
+.walkPad .btn { min-height: max(64px, var(--h-btn)); flex-direction: column; gap: 2px; font-size: calc(15px * var(--h-scale)); }
+.walkPad .arrow { font-size: 22px; line-height: 1; }
+/* "Vill du ändra soffan?" where she tapped the piece */
+.walkEdit { position: absolute; z-index: 34; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; }
+.walkEdit p { margin: 0; font: 600 calc(18px * var(--h-scale)) / 1.2 'Fraunces House', Georgia, serif; }
+/* the walk's tip, low in the middle */
+.walkTip {
+  position: absolute;
+  z-index: 31;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--h-top, 16px) + 96px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  max-width: calc(100% - 48px);
+  box-sizing: border-box;
+}
+.walkTip p { margin: 0; font-size: calc(17px * var(--h-scale)); line-height: 1.3; }
+/* Fler färger of the paint dock: up from the dock's right end */
+.pieceMore.dockPop { left: auto; right: 12px; bottom: calc(100% + 10px); min-width: 240px; }
+/* "Bara det här fönstret", pressed: the swatches paint only the window she tapped */
+.quiet[aria-pressed='true'] { background: #fffaf2; color: var(--h-ink); border-color: var(--h-ink); box-shadow: inset 0 0 0 1px var(--h-ink); text-decoration: none; }
+
+/* ---------- a computer with a mouse ----------
+   Denser than the touch layout (which is left as it is on pointer: coarse): buttons about 38 px
+   high, text 15 px, narrower panels, a hover state on everything that is pressed, and a hand on
+   the picture that says it can be dragged. */
+@media (pointer: fine) {
+  .full { --h-scale: 0.885; }
+  .full.large { --h-scale: 1.06; }
+  .chrome { --h-btn: 38px; --h-gap: 6px; }
+  .chrome.large { --h-scale: 1.06; --h-btn: 44px; }
+  .btn { min-width: 38px; border-radius: 10px; padding: 0 12px; transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s; }
+  .primary { min-height: 40px; }
+  .icon { width: 38px; padding: 0; }
+  .btn.big { min-height: 40px; }
+  .list { width: 300px; }
+  .listBody > .card { min-height: 46px; padding: 4px 10px; }
+  .card.short { min-height: 46px; }
+  .card { transition: background-color 0.12s, border-color 0.12s; }
+  .light .btn { min-height: 48px; }
+  .setRow { min-height: 44px; }
+  .swapTiles button { min-height: 44px; }
+  .swatch { min-width: 54px; min-height: 54px; transition: background-color 0.12s, border-color 0.12s; }
+  .swatch .chip { width: 32px; height: 32px; }
+  .walkPad { grid-template-columns: repeat(3, minmax(52px, auto)); }
+  .walkPad .btn { min-height: 46px; }
+  .walkPad .arrow { font-size: 16px; }
+  .field input[type='text'], .chrome select { min-height: 38px; font-size: 15px; }
+  .sheetBody :global(input:not([type='checkbox']):not([type='radio']):not([type='range'])) { min-height: 38px; font-size: 15px; }
+  .switch { width: 52px; height: 34px; border-radius: 17px; }
+
+  /* a plain button lightens; one that is filled (chosen, primary, olive) keeps its fill and its white text, a shade lighter */
+  .btn:hover:not(:disabled):not([aria-pressed='true']):not([aria-selected='true']):not(.on):not(.primary):not(.olive):not(.quiet) { background: #fffaf2; border-color: #bfae95; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), 0 2px 6px rgb(42 36 33 / 0.18); }
+  .btn[aria-pressed='true']:hover:not(:disabled), .btn.on:hover:not(:disabled) { background: #3d3530; border-color: #3d3530; }
+  .btn[aria-selected='true']:hover:not(:disabled), .primary:hover:not(:disabled) { background: #b9553a; border-color: #b9553a; }
+  .olive:hover:not(:disabled) { background: #6b7a43; border-color: #6b7a43; }
+  .quiet:hover:not(:disabled) { background: rgb(42 36 33 / 0.07); }
+  .card:hover { background: #fffaf2; border-color: #bfae95; }
+  .card.here:hover { background: #f3d6c8; border-color: var(--h-terracotta); }
+  .tile:hover { border-color: var(--h-umber); box-shadow: 0 2px 6px rgb(42 36 33 / 0.16); }
+  .swatch:hover { background: #fffaf2; border-color: #bfae95; }
+  .swatch:hover .chip { box-shadow: 0 0 0 2px var(--h-plaster), 0 0 0 3px var(--h-umber); }
+  .planRoom:hover, .planHit:hover + .planRoom { filter: brightness(0.96); }
+  .sheetBody :global(summary):hover { color: var(--h-terracotta); }
+
+  .full :global(canvas) { cursor: grab; }
+  .full :global(canvas):active { cursor: grabbing; }
+  .full[data-cursor='move'] :global(canvas) { cursor: move; }
+  .full[data-cursor='pointer'] :global(canvas) { cursor: pointer; }
+  .full[data-cursor='move'] :global(canvas):active { cursor: grabbing; }
+}
+
+/* ---------- less motion, for those who ask for it ----------
+   What moves in the picture (the camera, the floors, the doors, a new piece) is handled where it
+   is drawn; here the chrome's own fades and slides. */
+@media (prefers-reduced-motion: reduce) {
+  .full :global(.toast3d.sticky), .btn, .card, .swatch, .tile { animation: none; transition: none; }
+  .blink { display: none; }
+}

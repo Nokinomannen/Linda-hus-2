@@ -1,0 +1,75 @@
+/* "Från nätet", "Egna mått" and "Ändra måtten": the card a custom piece is shown in before it is
+   placed. Inside a sheet of the house chrome, so the colours and sizes are the chrome's own tokens
+   (house.module.css, .chrome): the same plates, lines and type, nothing heavier than the rest. */
+.heading { margin: 4px 0 0; font: 600 calc(20px * var(--h-scale, 1)) / 1.2 'Fraunces House', Georgia, serif; }
+.lead { margin: 0; color: var(--h-ink); font-size: calc(16px * var(--h-scale, 1)); line-height: 1.35; }
+.said { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fff3e8; border: 1px solid var(--h-terracotta); font-size: calc(16px * var(--h-scale, 1)); line-height: 1.35; }
+
+.card { display: flex; flex-direction: column; gap: 12px; }
+.picture { border: 1px solid var(--h-line); border-radius: 12px; background: #fffaf2; padding: 6px 8px 2px; }
+.sketch { display: block; width: 100%; height: auto; max-height: 170px; }
+.sketchText text { font: 600 13px / 1 'Source Sans House', 'Source Sans 3', system-ui, sans-serif; }
+
+.kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.kinds > button { min-width: 0; padding: 0 6px; }
+.card .kinds > button { justify-content: center; }
+
+.nameRow { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.nameRow > span, .measureName { color: var(--h-umber); font-size: calc(15px * var(--h-scale, 1)); font-weight: 600; }
+.nameRow input {
+  box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--h-line); border-radius: 10px;
+  background: #fffaf2; color: var(--h-ink); font: 400 17px / 1.2 'Source Sans House', 'Source Sans 3', system-ui, sans-serif;
+  -webkit-user-select: text; user-select: text;
+}
+
+.measures { display: flex; flex-direction: column; }
+.measure { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 60px; padding: 4px 0; border-bottom: 1px solid var(--h-line); }
+.measure:last-child { border-bottom: 0; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.card .stepper .step { width: 48px; min-width: 48px; min-height: 48px; padding: 0; justify-content: center; font-size: 24px; line-height: 1; }
+.number { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 10px 0 4px; border: 1px solid var(--h-line); border-radius: 10px; background: #fffaf2; color: var(--h-umber); }
+.number input {
+  width: 3.2em; min-height: 44px; border: 0; padding: 0; background: none; text-align: right; color: var(--h-ink);
+  font: 600 19px / 1 'Source Sans House', 'Source Sans 3', system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  -webkit-user-select: text; user-select: text;
+}
+.number:focus-within { outline: 3px solid var(--h-ink); outline-offset: 2px; }
+.number input:focus { outline: none; box-shadow: none; }
+/* a measure to check: an amber edge on the number and the words under it */
+.measure[data-check] .number { border-color: var(--h-amber); box-shadow: inset 0 0 0 1px var(--h-amber); }
+.check { grid-column: 1 / -1; margin: 0 0 4px; color: #8a5a00; font-size: calc(15px * var(--h-scale, 1)); font-weight: 600; text-align: right; }
+
+.colours { display: flex; flex-direction: column; gap: 4px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.card .swatches > button { min-height: 64px; min-width: 64px; justify-content: flex-start; width: auto; }
+
+/* the way on is always in reach: it stays at the foot of the sheet while the card scrolls under it */
+.card .place { width: 100%; justify-content: center; margin-top: 4px; position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 6px var(--h-plaster), 0 -10px 12px 6px var(--h-plaster), inset 0 2px 0 rgb(255 255 255 / 0.2); }
+
+.pick { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.linkRow { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+
+.reading { align-items: center; text-align: center; padding: 28px 0 8px; }
+.reading > button { width: auto; align-self: center; min-width: 140px; justify-content: center; }
+.readingText { margin: 0; font: 600 calc(20px * var(--h-scale, 1)) / 1.2 'Fraunces House', Georgia, serif; }
+.spinner { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--h-line); border-top-color: var(--h-terracotta); animation: spin 900ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2400ms; } }
+
+/* the three ways in the Lägg till sheet, and the rows of Inställningar that belong to her furniture */
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ways > button { min-height: 72px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modes > button { min-width: 0; padding: 0 8px; white-space: normal; text-align: center; line-height: 1.15; }
+.stack .modes > button, .modesRow .modes > button { justify-content: center; }
+.modesRow { display: flex; flex-direction: column; gap: 6px; }
+.modesLabel { color: var(--h-umber); font-size: calc(15px * var(--h-scale, 1)); font-weight: 600; }
+
+/* a question that waits for an answer, over whatever is open: "Vill du tömma huset? Du kan ångra." */
+.confirmVeil { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; background: rgb(42 36 33 / 0.18); }
+.confirm { width: min(460px, calc(100% - 48px)); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; }
+.confirm h2 { margin: 0; font: 600 calc(22px * var(--h-scale, 1)) / 1.2 'Fraunces House', Georgia, serif; }
+.confirm p { margin: 0; }
+.confirmBtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.confirmBtns > button { flex: 1 1 160px; }

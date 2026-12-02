@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.local
+.DS_Store
+# Privat cache for kartdata som kan laddas ned igen (kakel, hojdrutor).
+testdata/privat/cache/
+__pycache__/
+dist-artifact/
+dist-e2e/

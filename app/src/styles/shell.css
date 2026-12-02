@@ -1,0 +1,39 @@
+/* The page shell: header, navigation, the main column and the footer (app/Shell.tsx). */
+body::before { background: var(--head-a); }
+
+.shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; background: linear-gradient(115deg, var(--head-a), var(--head-b)); box-shadow: 0 2px 12px rgb(18 48 75 / 0.18); }
+.brand { display: flex; align-items: center; line-height: 1.2; text-decoration: none; border-radius: 6px; }
+.brand strong { color: #fff; font-size: 17px; }
+.brand strong::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 22px; border-radius: 3px; background: var(--sun); box-shadow: 14px 0 0 -1px var(--coral); vertical-align: 1px; }
+.brand:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+
+.top nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.top nav a { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; font-size: 14px; text-decoration: none; color: rgb(255 255 255 / 0.86); transition: background 0.15s; }
+.top nav a:hover { background: rgb(255 255 255 / 0.12); }
+.top nav a.active { background: #fff; color: var(--head-a); font-weight: 600; }
+.top nav a:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+
+.shell > main { flex: 1 0 auto; width: 100%; max-width: 1400px; margin: 0 auto; padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.foot { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+/* a route that failed to draw (app/ErrorBoundary.tsx) */
+.route-error { padding-top: 24px; gap: 14px; }
+.route-error h1 { margin: 0; font-size: 24px; }
+.route-error .lead { margin: 0; max-width: 62ch; line-height: 1.5; }
+.route-error-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.route-error-actions button { min-height: 44px; padding-inline: 16px; }
+
+@media (pointer: coarse) {
+  .top nav a { min-height: 44px; padding-inline: 14px; }
+}
+/* a phone: the header scrolls away instead of staying over the page */
+@media (max-width: 600px) {
+  .top { position: static; row-gap: 8px; gap: 12px; }
+}
+/* the 3D routes on a phone, upright or on its side: no header, the picture gets the screen */
+@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
+  .shell.studio .top { display: none; }
+}

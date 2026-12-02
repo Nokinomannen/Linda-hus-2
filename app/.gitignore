@@ -1,0 +1,13 @@
+node_modules
+dist
+*.tsbuildinfo
+dist-artifact
+dist-e2e
+# local test pages for 3D modules
+demo-*.html
+src/coredemo.tsx
+src/three/demo/
+test-results
+playwright-report
+.env*.local
+test-results-house

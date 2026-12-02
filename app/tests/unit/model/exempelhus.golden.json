@@ -1,0 +1,72 @@
+{
+ "note": "Numbers of the example house as the old engine built it from the source files. Geometry only, nothing personal. Regenerate only on purpose.",
+ "levels": [
+  {
+   "name": "Entréplan",
+   "elevation": 0.1,
+   "walls": 18,
+   "wallLength": 80.454,
+   "rawWallPieces": 23,
+   "rawWallLength": 62.474,
+   "openings": 19,
+   "openingWidth": 26.08,
+   "rooms": 10,
+   "statedAreas": {
+    "KLK": 4.33,
+    "Vardagsrum": 26.81,
+    "GWC": 2.96,
+    "Sov 1": 12.54,
+    "Bad": 4.74,
+    "Grovkök": 7.5,
+    "Kök": 23,
+    "Hall": 9.7,
+    "Skafferi": 1.49
+   },
+   "polygonAreas": {
+    "KLK": 4.332,
+    "GWC": 2.964,
+    "Sov 1": 12.54,
+    "Bad": 4.7424,
+    "Grovkök": 7.5,
+    "Skafferi": 1.485
+   }
+  },
+  {
+   "name": "Ovanvåning",
+   "elevation": 2.9,
+   "walls": 16,
+   "wallLength": 67.418,
+   "rawWallPieces": 21,
+   "rawWallLength": 63.618,
+   "openings": 15,
+   "openingWidth": 16.8,
+   "rooms": 7,
+   "statedAreas": {
+    "KLK (vid Sov 3)": 2.97,
+    "Sov 2": 14.2,
+    "Vardagsrum 2": 31.5,
+    "Sov 3": 19.7,
+    "Balkong": 9.6,
+    "Bad 2": 10.62,
+    "KLK (söder)": 2.9
+   },
+   "polygonAreas": {
+    "KLK (vid Sov 3)": 2.96852,
+    "Sov 2": 14.2178,
+    "Sov 3": 19.7543,
+    "Balkong": 9.644,
+    "Bad 2": 10.6198,
+    "KLK (söder)": 2.93702
+   }
+  }
+ ],
+ "fittings": 44,
+ "furniture": 20,
+ "stairSteps": 13,
+ "ridge": 7.5,
+ "eave": 3.5,
+ "collar": 5.4,
+ "kneeHeight": 0.9,
+ "footprintArea": 126.356,
+ "plotArea": 507.42
+}

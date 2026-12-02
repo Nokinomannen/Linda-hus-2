@@ -1,0 +1,32 @@
+/* The walking pad on touch screens: three columns of 56 px buttons, turn buttons on the top row.
+   It sits above the map's credit line in the corner (.map-attribution), which must stay readable. */
+.pad {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: 40px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 6px;
+}
+.pad button {
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.turnLeft { grid-column: 1; grid-row: 1; }
+.up { grid-column: 2; grid-row: 1; }
+.turnRight { grid-column: 3; grid-row: 1; }
+.left { grid-column: 1; grid-row: 2; }
+.down { grid-column: 2; grid-row: 2; }
+.right { grid-column: 3; grid-row: 2; }
+/* a narrow screen's credit line can take two or three lines */
+@media (max-width: 600px) {
+  .pad { bottom: 64px; }
+}

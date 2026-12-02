@@ -1,0 +1,1603 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "id": "enplansvilla",
+  "name": "Enplansvilla",
+  "audience": "privat",
+  "createdAt": "2026-11-10T00:00:00Z",
+  "updatedAt": "2026-11-10T00:00:00Z",
+  "locale": "sv-SE",
+  "dwelling": "house",
+  "features": {"surroundings":true},
+  "share": {"enabled":false,"shareId":null,"mode":"view"}
+ },
+ "documents": [
+  {
+   "id": "doc_planritning",
+   "fileName": "planritning.pdf",
+   "mime": "application/pdf",
+   "bytes": 0,
+   "storageKey": "",
+   "uploadedAt": "2026-11-10T00:00:00Z",
+   "detected": {"kind":"floor_plan","confidence":0.99,"title":"Planritning"},
+   "pages": [
+    {
+     "index": 1,
+     "width": 842,
+     "height": 595,
+     "unit": "pt",
+     "content": "vector",
+     "views": [
+      {
+       "id": "view_plan",
+       "kind": "plan",
+       "levelId": "lvl_plan",
+       "bbox": [150,150,620,430],
+       "scale": {
+        "unitsPerMetre": 28.346457,
+        "method": "printed_scale",
+        "paperRatio": 100,
+        "confidence": 1,
+        "confirmed": {"by":"user","at":"2026-11-10T00:00:00Z"},
+        "checks": [
+         {"method":"dimension_text","expectedM":15.6,"measuredM":15.6,"note":"Husets längd"},
+         {"method":"door_width","expectedM":0.9,"measuredM":0.9}
+        ]
+       },
+       "frame": "house",
+       "toFrame": [0.0352778,0,0,-0.0352778,-5.644448,14.816676]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "analysis": [],
+ "model": {
+  "rev": 1,
+  "basedOnAnalysisId": null,
+  "updatedAt": "2026-11-10T00:00:00Z",
+  "scaleConfirmed": true,
+  "house": {
+   "frame": {
+    "unit": "m",
+    "axes": "x_right_y_up_z_up",
+    "origin": "footprint_min_corner",
+    "zero": "ground_at_facade",
+    "northDeg": null
+   },
+   "footprint": {
+    "id": "out_villa0001",
+    "prov": {
+     "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+     "status": "verified",
+     "confidence": 0.9,
+     "basis": "measured"
+    },
+    "polygon": [[0,0],[15.6,0],[15.6,8.8],[0,8.8]]
+   },
+   "levels": [
+    {
+     "id": "lvl_plan",
+     "prov": {
+      "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+      "status": "verified",
+      "confidence": 0.9,
+      "basis": "measured",
+      "fields": {
+       "slabThickness": {"source":{"kind":"default","rule":"level.slabThickness"},"status":"assumed","confidence":0.5},
+       "ceilingHeight": {"source":{"kind":"default","rule":"level.ceilingHeight"},"status":"assumed","confidence":0.5},
+       "elevation": {"source":{"kind":"default","rule":"level.entryElevation.house"},"status":"assumed","confidence":0.5}
+      }
+     },
+     "name": "Entréplan",
+     "kind": "storey",
+     "elevation": 0.2,
+     "ceilingHeight": 2.5,
+     "slabThickness": 0.3,
+     "walls": [
+      {
+       "id": "wall_villa0001",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [0,0.175],
+       "b": [15.6,0.175],
+       "thickness": 0.35,
+       "kind": "exterior"
+      },
+      {
+       "id": "wall_villa0002",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [0,8.625],
+       "b": [15.6,8.625],
+       "thickness": 0.35,
+       "kind": "exterior"
+      },
+      {
+       "id": "wall_villa0003",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [0.175,0.35],
+       "b": [0.175,8.45],
+       "thickness": 0.35,
+       "kind": "exterior"
+      },
+      {
+       "id": "wall_villa0004",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [15.425,0.35],
+       "b": [15.425,8.45],
+       "thickness": 0.35,
+       "kind": "exterior"
+      },
+      {
+       "id": "wall_villa0005",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [0.35,4.4],
+       "b": [6,4.4],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0006",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [6.05,0.35],
+       "b": [6.05,8.45],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0007",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [8.55,0.35],
+       "b": [8.55,4.35],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0008",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [8.5,4.4],
+       "b": [15.25,4.4],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0009",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [10.95,0.35],
+       "b": [10.95,4.35],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0010",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [6.1,5.6],
+       "b": [15.25,5.6],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0011",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [9.05,5.65],
+       "b": [9.05,8.45],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0012",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [12.05,5.65],
+       "b": [12.05,8.45],
+       "thickness": 0.1,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_villa0013",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [13.65,5.65],
+       "b": [13.65,8.45],
+       "thickness": 0.1,
+       "kind": "interior"
+      }
+     ],
+     "openings": [
+      {
+       "id": "open_villa0001",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0001",
+       "offset": 1.5,
+       "width": 1.4,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0002",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "sliding_door",
+       "wallId": "wall_villa0001",
+       "offset": 4.2,
+       "width": 2,
+       "sill": 0,
+       "head": 2.1,
+       "panes": 2
+      },
+      {
+       "id": "open_villa0003",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0001",
+       "offset": 7.3,
+       "width": 1,
+       "sill": 0,
+       "head": 2.1,
+       "glazing": {"type":"strip","width":0.2,"height":1.5,"bottom":0.35},
+       "swing": {"hinge":"a","side":"right"},
+       "defaultOpen": false
+      },
+      {
+       "id": "open_villa0004",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "kind": "window",
+       "wallId": "wall_villa0001",
+       "offset": 9.75,
+       "width": 0.6,
+       "sill": 1.4,
+       "head": 2
+      },
+      {
+       "id": "open_villa0005",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0001",
+       "offset": 13.1,
+       "width": 1.6,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0006",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0003",
+       "offset": 2,
+       "width": 1.4,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0007",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0003",
+       "offset": 5,
+       "width": 1.2,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0008",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0004",
+       "offset": 2,
+       "width": 1.2,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0009",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "kind": "window",
+       "wallId": "wall_villa0002",
+       "offset": 3,
+       "width": 1.8,
+       "sill": 1.1,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0010",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0002",
+       "offset": 7.55,
+       "width": 1.2,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0011",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"window.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"window.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "window",
+       "wallId": "wall_villa0002",
+       "offset": 10.55,
+       "width": 1.2,
+       "sill": 0.9,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0012",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "kind": "window",
+       "wallId": "wall_villa0002",
+       "offset": 12.85,
+       "width": 0.6,
+       "sill": 1.4,
+       "head": 2
+      },
+      {
+       "id": "open_villa0013",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"opening.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "opening",
+       "wallId": "wall_villa0005",
+       "offset": 3.4,
+       "width": 2,
+       "sill": 0,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0014",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"opening.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "opening",
+       "wallId": "wall_villa0006",
+       "offset": 2.2,
+       "width": 1.2,
+       "sill": 0,
+       "head": 2.1
+      },
+      {
+       "id": "open_villa0015",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0006",
+       "offset": 4.65,
+       "width": 0.9,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"left"}
+      },
+      {
+       "id": "open_villa0016",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0008",
+       "offset": 0.9,
+       "width": 0.8,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"right"}
+      },
+      {
+       "id": "open_villa0017",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0008",
+       "offset": 3.5,
+       "width": 0.9,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"right"}
+      },
+      {
+       "id": "open_villa0018",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0010",
+       "offset": 1.4,
+       "width": 0.8,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"left"}
+      },
+      {
+       "id": "open_villa0019",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0010",
+       "offset": 4.4,
+       "width": 0.8,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"left"}
+      },
+      {
+       "id": "open_villa0020",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0010",
+       "offset": 6.75,
+       "width": 0.8,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"left"}
+      },
+      {
+       "id": "open_villa0021",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {
+         "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
+         "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
+        }
+       },
+       "kind": "door",
+       "wallId": "wall_villa0010",
+       "offset": 8.4,
+       "width": 0.7,
+       "sill": 0,
+       "head": 2.1,
+       "swing": {"hinge":"a","side":"left"}
+      }
+     ],
+     "rooms": [
+      {
+       "id": "room_villa0001",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Vardagsrum",
+       "type": "living",
+       "labelAt": [3.175,2.3499999999999996],
+       "polygon": [[0.35,0.35],[6,0.35],[6,4.35],[0.35,4.35]],
+       "statedAreaM2": 22.6
+      },
+      {
+       "id": "room_villa0002",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Kök",
+       "type": "kitchen",
+       "labelAt": [3.175,6.45],
+       "polygon": [[0.35,4.45],[6,4.45],[6,8.45],[0.35,8.45]],
+       "statedAreaM2": 22.6
+      },
+      {
+       "id": "room_villa0003",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Hall",
+       "type": "hall",
+       "labelAt": [7.3,2.2],
+       "polygon": [[6.1,0.35],[8.5,0.35],[8.5,4.4],[6.1,4.4]],
+       "statedAreaM2": 9.7
+      },
+      {
+       "id": "room_villa0004",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Passage",
+       "type": "hall",
+       "labelAt": [10.5,5],
+       "polygon": [[6.1,4.4],[8.5,4.4],[8.5,4.45],[15.25,4.45],[15.25,5.55],[6.1,5.55]],
+       "statedAreaM2": 10.2
+      },
+      {
+       "id": "room_villa0005",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Badrum",
+       "type": "bathroom",
+       "labelAt": [9.75,2.349999999999999],
+       "polygon": [[8.6,0.35],[10.9,0.35],[10.9,4.35],[8.6,4.35]],
+       "statedAreaM2": 9.2
+      },
+      {
+       "id": "room_villa0006",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Sovrum 1",
+       "type": "bedroom",
+       "labelAt": [13.124999999999991,2.3499999999999988],
+       "polygon": [[11,0.35],[15.25,0.35],[15.25,4.35],[11,4.35]],
+       "statedAreaM2": 17
+      },
+      {
+       "id": "room_villa0007",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Sovrum 2",
+       "type": "bedroom",
+       "labelAt": [7.549999999999998,7.049999999999998],
+       "polygon": [[6.1,5.65],[9,5.65],[9,8.45],[6.1,8.45]],
+       "statedAreaM2": 8.1
+      },
+      {
+       "id": "room_villa0008",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Sovrum 3",
+       "type": "bedroom",
+       "labelAt": [10.550000000000004,7.050000000000004],
+       "polygon": [[9.1,5.65],[12,5.65],[12,8.45],[9.1,8.45]],
+       "statedAreaM2": 8.1
+      },
+      {
+       "id": "room_villa0009",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "WC",
+       "type": "wc",
+       "labelAt": [12.849999999999998,7.049999999999994],
+       "polygon": [[12.1,5.65],[13.6,5.65],[13.6,8.45],[12.1,8.45]],
+       "statedAreaM2": 4.2
+      },
+      {
+       "id": "room_villa0010",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Förråd",
+       "type": "storage",
+       "labelAt": [14.475000000000014,7.050000000000004],
+       "polygon": [[13.7,5.65],[15.25,5.65],[15.25,8.45],[13.7,8.45]],
+       "statedAreaM2": 4.3
+      },
+      {
+       "id": "room_villa0011",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "name": "Altan",
+       "type": "balcony",
+       "labelAt": [4.4,-1.6],
+       "polygon": [[2.4,-3.2],[6.4,-3.2],[6.4,0],[2.4,0]],
+       "outdoor": true
+      }
+     ],
+     "dividers": [
+      {
+       "id": "div_villa0001",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured"
+       },
+       "a": [6.1,4.4],
+       "b": [8.5,4.4]
+      }
+     ],
+     "columns": [],
+     "fixtures": [
+      {
+       "id": "fix_villa0001",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "kyl",
+       "name": "Kyl",
+       "pose": {"at":[0.65,7.8],"rotationDeg":90,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 2.1
+      },
+      {
+       "id": "fix_villa0002",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "frys",
+       "name": "Frys",
+       "pose": {"at":[0.65,7.2],"rotationDeg":90,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 2.1
+      },
+      {
+       "id": "fix_villa0003",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "bänkskåp",
+       "name": "Bänkskåp",
+       "pose": {"at":[1.5,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0004",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "diskho",
+       "name": "Diskho",
+       "pose": {"at":[2.1,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0005",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "diskmaskin",
+       "name": "Diskmaskin",
+       "pose": {"at":[2.7,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0006",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "bänkskåp",
+       "name": "Bänkskåp",
+       "pose": {"at":[3.3,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0007",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "spishäll",
+       "name": "Spis",
+       "pose": {"at":[3.9,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0008",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "bänkskåp",
+       "name": "Bänkskåp",
+       "pose": {"at":[4.5,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0009",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "bänkskåp",
+       "name": "Bänkskåp",
+       "pose": {"at":[5.1,8.15],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
+      },
+      {
+       "id": "fix_villa0010",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "väggskåp",
+       "name": "Väggskåp",
+       "pose": {"at":[1.5,8.28],"rotationDeg":0,"elevation":1.4},
+       "size": [0.6,0.35],
+       "height": 0.7
+      },
+      {
+       "id": "fix_villa0011",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "väggskåp",
+       "name": "Väggskåp",
+       "pose": {"at":[4.5,8.28],"rotationDeg":0,"elevation":1.4},
+       "size": [0.6,0.35],
+       "height": 0.7
+      },
+      {
+       "id": "fix_villa0012",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "väggskåp",
+       "name": "Väggskåp",
+       "pose": {"at":[5.1,8.28],"rotationDeg":0,"elevation":1.4},
+       "size": [0.6,0.35],
+       "height": 0.7
+      },
+      {
+       "id": "fix_villa0013",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "badkar",
+       "name": "Badkar",
+       "pose": {"at":[9.75,0.73],"rotationDeg":180,"elevation":0},
+       "size": [1.7,0.75],
+       "height": 0.56
+      },
+      {
+       "id": "fix_villa0014",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "wc",
+       "name": "WC",
+       "pose": {"at":[8.92,2.4],"rotationDeg":90,"elevation":0},
+       "size": [0.37,0.62],
+       "height": 0.8
+      },
+      {
+       "id": "fix_villa0015",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "tvättställ",
+       "name": "Tvättställ",
+       "pose": {"at":[8.83,3.4],"rotationDeg":90,"elevation":0},
+       "size": [0.6,0.45],
+       "height": 0.85
+      },
+      {
+       "id": "fix_villa0016",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "tvättmaskin",
+       "name": "Tvättmaskin",
+       "pose": {"at":[10.6,2.2],"rotationDeg":-90,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.85
+      },
+      {
+       "id": "fix_villa0017",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "torktumlare",
+       "name": "Torktumlare",
+       "pose": {"at":[10.6,2.8],"rotationDeg":-90,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.85
+      },
+      {
+       "id": "fix_villa0018",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "dusch",
+       "name": "Dusch",
+       "pose": {"at":[10.45,3.9],"rotationDeg":0,"elevation":0},
+       "size": [0.9,0.9],
+       "height": 2
+      },
+      {
+       "id": "fix_villa0019",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "wc",
+       "name": "WC",
+       "pose": {"at":[12.85,8.14],"rotationDeg":0,"elevation":0},
+       "size": [0.37,0.62],
+       "height": 0.8
+      },
+      {
+       "id": "fix_villa0020",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "tvättställ",
+       "name": "Tvättställ",
+       "pose": {"at":[12.33,6.6],"rotationDeg":90,"elevation":0},
+       "size": [0.6,0.45],
+       "height": 0.85
+      },
+      {
+       "id": "fix_villa0021",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "garderob",
+       "name": "Garderob",
+       "pose": {"at":[8.2,1.2],"rotationDeg":-90,"elevation":0},
+       "size": [1,0.6],
+       "height": 2.1
+      },
+      {
+       "id": "fix_villa0022",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "garderob",
+       "name": "Garderob",
+       "pose": {"at":[14.95,3.8],"rotationDeg":-90,"elevation":0},
+       "size": [1,0.6],
+       "height": 2.1
+      },
+      {
+       "id": "fix_villa0023",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "garderob",
+       "name": "Garderob",
+       "pose": {"at":[8.7,6.2],"rotationDeg":-90,"elevation":0},
+       "size": [1,0.6],
+       "height": 2.1
+      },
+      {
+       "id": "fix_villa0024",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+        "status": "verified",
+        "confidence": 0.9,
+        "basis": "measured",
+        "fields": {"height":{"source":{"kind":"default","rule":"catalog.height"},"status":"assumed","confidence":0.5}}
+       },
+       "catalogId": "garderob",
+       "name": "Garderob",
+       "pose": {"at":[11.7,6.2],"rotationDeg":-90,"elevation":0},
+       "size": [1,0.6],
+       "height": 2.1
+      }
+     ]
+    }
+   ],
+   "stairs": [],
+   "roofBodies": [
+    {
+     "id": "roof_villa0001",
+     "prov": {
+      "source": {"kind":"default","rule":"roof.shape"},
+      "status": "assumed",
+      "confidence": 0.5,
+      "fields": {
+       "pitchDeg": {"source":{"kind":"default","rule":"roof.pitchDeg"},"status":"assumed","confidence":0.5},
+       "thickness": {"source":{"kind":"default","rule":"roof.thickness"},"status":"assumed","confidence":0.5},
+       "overhang.eave": {"source":{"kind":"default","rule":"roof.overhang.eave"},"status":"assumed","confidence":0.5},
+       "overhang.gable": {"source":{"kind":"default","rule":"roof.overhang.gable"},"status":"assumed","confidence":0.5}
+      }
+     },
+     "role": "main",
+     "shape": "gable",
+     "outline": [[0,0],[15.6,0],[15.6,8.8],[0,8.8]],
+     "ridgeDeg": 0,
+     "pitchDeg": 27,
+     "eaveHeight": 3.2,
+     "overhang": {"eave":0.4,"gable":0.3},
+     "thickness": 0.4,
+     "soffitZ": 2.8,
+     "cutouts": []
+    }
+   ],
+   "skylights": [],
+   "exterior": {
+    "platforms": [
+     {
+      "id": "plat_villa0001",
+      "prov": {
+       "source": {"kind":"document","documentId":"doc_planritning","page":1,"viewId":"view_plan"},
+       "status": "verified",
+       "confidence": 0.9,
+       "basis": "measured"
+      },
+      "kind": "terrace",
+      "levelId": "lvl_plan",
+      "polygon": [[2.4,-3.2],[6.4,-3.2],[6.4,0],[2.4,0]],
+      "floorZ": 0.15,
+      "slabThickness": 0.15
+     }
+    ],
+    "chimneys": [
+     {
+      "id": "chim_villa0001",
+      "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1},
+      "at": [5.3,4.4],
+      "size": [0.5,0.5],
+      "shape": "rect",
+      "bottomZ": 2.7,
+      "topZ": 6.2
+     }
+    ],
+    "materials": {
+     "facade": {"color":"#e9e4d8"},
+     "roof": {"color":"#3f4144"},
+     "plinth": {"color":"#8d8f8c"},
+     "frames": {"color":"#ffffff"},
+     "door": {"color":"#2f4a3c"}
+    },
+    "materialsProv": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1}
+   }
+  },
+  "site": {
+   "frame": {"unit":"m","axes":"x_right_y_up_z_up","origin":"plot_sw_corner","northDeg":12},
+   "placement": {
+    "position": [8.2,9],
+    "rotationDeg": 0,
+    "elevation": 0,
+    "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1}
+   },
+   "plot": {
+    "id": "plot_villa0001",
+    "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1},
+    "polygon": [[0,0],[32,0],[32,26],[0,26]],
+    "areaM2": 832
+   },
+   "restrictions": [
+    {
+     "id": "site_villa0001",
+     "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1},
+     "kind": "setback",
+     "polygon": [[0,0],[32,0],[32,4.5],[0,4.5]],
+     "rule": "Minst 4,5 m från tomtgränsen mot gatan",
+     "own": true
+    }
+   ],
+   "parcels": [],
+   "buildings": [
+    {
+     "id": "site_villa0009",
+     "prov": {
+      "source": {"kind":"user","at":"2026-11-10T00:00:00Z"},
+      "status": "user",
+      "confidence": 1,
+      "fields": {"height":{"source":{"kind":"default","rule":"site.outbuilding.height"},"status":"assumed","confidence":0.5}}
+     },
+     "kind": "outbuilding",
+     "polygon": [[25,11],[30.5,11],[30.5,17.5],[25,17.5]],
+     "height": 3,
+     "roof": {"shape":"gabled","ridgeDeg":90}
+    }
+   ],
+   "roads": [
+    {
+     "id": "site_villa0002",
+     "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1},
+     "kind": "street",
+     "surface": "asphalt",
+     "centreline": [[-12,-3.5],[44,-3.5]],
+     "width": 6
+    },
+    {
+     "id": "site_villa0003",
+     "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1},
+     "kind": "driveway",
+     "surface": "gravel",
+     "polygon": [[25.5,-0.5],[29.5,-0.5],[29.5,9.5],[25.5,9.5]]
+    }
+   ],
+   "barriers": [
+    {
+     "id": "site_villa0004",
+     "prov": {
+      "source": {"kind":"user","at":"2026-11-10T00:00:00Z"},
+      "status": "user",
+      "confidence": 1,
+      "fields": {"height":{"source":{"kind":"default","rule":"site.hedge.height"},"status":"assumed","confidence":0.5}}
+     },
+     "kind": "hedge",
+     "path": [[0.4,0.4],[0.4,25.6],[31.6,25.6]],
+     "height": 1.5,
+     "width": 0.6
+    },
+    {
+     "id": "site_villa0005",
+     "prov": {
+      "source": {"kind":"user","at":"2026-11-10T00:00:00Z"},
+      "status": "user",
+      "confidence": 1,
+      "fields": {"height":{"source":{"kind":"default","rule":"site.fence.height"},"status":"assumed","confidence":0.5}}
+     },
+     "kind": "fence",
+     "path": [[0.4,0.3],[24.5,0.3]],
+     "height": 1.2
+    }
+   ],
+   "vegetation": [
+    {
+     "id": "site_villa0006",
+     "prov": {
+      "source": {"kind":"user","at":"2026-11-10T00:00:00Z"},
+      "status": "user",
+      "confidence": 1,
+      "fields": {"height":{"source":{"kind":"default","rule":"site.tree.height"},"status":"assumed","confidence":0.5}}
+     },
+     "kind": "tree",
+     "form": "broadleaf",
+     "at": [4.5,21.5],
+     "height": 8,
+     "crownDiameter": 5
+    },
+    {
+     "id": "site_villa0007",
+     "prov": {
+      "source": {"kind":"user","at":"2026-11-10T00:00:00Z"},
+      "status": "user",
+      "confidence": 1,
+      "fields": {"height":{"source":{"kind":"default","rule":"site.tree.height"},"status":"assumed","confidence":0.5}}
+     },
+     "kind": "tree",
+     "form": "conifer",
+     "at": [28.5,22.5],
+     "height": 9,
+     "crownDiameter": 3.5
+    },
+    {
+     "id": "site_villa0008",
+     "prov": {
+      "source": {"kind":"user","at":"2026-11-10T00:00:00Z"},
+      "status": "user",
+      "confidence": 1,
+      "fields": {"height":{"source":{"kind":"default","rule":"site.bush.height"},"status":"assumed","confidence":0.5}}
+     },
+     "kind": "bush",
+     "at": [20.5,4.2],
+     "height": 1.5,
+     "crownDiameter": 1.6
+    }
+   ],
+   "landcover": [
+    {
+     "id": "site_villa0010",
+     "prov": {"source":{"kind":"user","at":"2026-11-10T00:00:00Z"},"status":"user","confidence":1},
+     "kind": "grass",
+     "path": [[0,0],[32,0],[32,26],[0,26]],
+     "closed": true
+    }
+   ],
+   "attributions": []
+  }
+ },
+ "design": {
+  "activeIdeaId": "idea_start",
+  "ideas": [
+   {
+    "id": "idea_start",
+    "name": "Första idén",
+    "createdAt": "2026-11-10T00:00:00Z",
+    "updatedAt": "2026-11-10T00:00:00Z",
+    "createdBy": "user",
+    "modelRev": 1,
+    "furniture": [
+     {
+      "id": "furn_villa0001",
+      "catalogId": "hörnsoffa",
+      "name": "Hörnsoffa",
+      "levelId": "lvl_plan",
+      "pose": {"at":[1.8,3.4],"rotationDeg":180,"elevation":0},
+      "size": [2.7,1.6],
+      "height": 0.8,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0002",
+      "catalogId": "soffbord",
+      "name": "Soffbord",
+      "levelId": "lvl_plan",
+      "pose": {"at":[1.9,1.9],"rotationDeg":0,"elevation":0},
+      "size": [1.2,0.6],
+      "height": 0.42,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0003",
+      "catalogId": "tv",
+      "name": "Tv",
+      "levelId": "lvl_plan",
+      "pose": {"at":[5.8,1.2],"rotationDeg":90,"elevation":0.45},
+      "size": [1.24,0.24],
+      "height": 0.78,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0004",
+      "catalogId": "bord",
+      "name": "Matbord",
+      "levelId": "lvl_plan",
+      "pose": {"at":[3.2,5.9],"rotationDeg":0,"elevation":0},
+      "size": [1.8,0.9],
+      "height": 0.74,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0005",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_plan",
+      "pose": {"at":[2.6,5.25],"rotationDeg":180,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0006",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_plan",
+      "pose": {"at":[3.8,5.25],"rotationDeg":180,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0007",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_plan",
+      "pose": {"at":[2.6,6.55],"rotationDeg":0,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0008",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_plan",
+      "pose": {"at":[3.8,6.55],"rotationDeg":0,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0009",
+      "catalogId": "dubbelsäng",
+      "name": "Dubbelsäng",
+      "levelId": "lvl_plan",
+      "pose": {"at":[13.1,1.5],"rotationDeg":180,"elevation":0},
+      "size": [1.8,2.05],
+      "height": 0.5,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0010",
+      "catalogId": "nattduksbord",
+      "name": "Nattduksbord",
+      "levelId": "lvl_plan",
+      "pose": {"at":[11.9,0.65],"rotationDeg":0,"elevation":0},
+      "size": [0.45,0.4],
+      "height": 0.5,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0011",
+      "catalogId": "nattduksbord",
+      "name": "Nattduksbord",
+      "levelId": "lvl_plan",
+      "pose": {"at":[14.3,0.65],"rotationDeg":0,"elevation":0},
+      "size": [0.45,0.4],
+      "height": 0.5,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0012",
+      "catalogId": "enkelsäng",
+      "name": "Säng",
+      "levelId": "lvl_plan",
+      "pose": {"at":[6.65,7.3],"rotationDeg":0,"elevation":0},
+      "size": [0.9,2.05],
+      "height": 0.5,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0013",
+      "catalogId": "skrivbord",
+      "name": "Skrivbord",
+      "levelId": "lvl_plan",
+      "pose": {"at":[10.4,8.05],"rotationDeg":0,"elevation":0},
+      "size": [1.4,0.7],
+      "height": 0.74,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0014",
+      "catalogId": "kontorsstol",
+      "name": "Kontorsstol",
+      "levelId": "lvl_plan",
+      "pose": {"at":[10.4,7.3],"rotationDeg":180,"elevation":0},
+      "size": [0.62,0.62],
+      "height": 1.05,
+      "placedBy": "user"
+     },
+     {
+      "id": "furn_villa0015",
+      "catalogId": "hallbänk",
+      "name": "Bänk",
+      "levelId": "lvl_plan",
+      "pose": {"at":[6.7,1.3],"rotationDeg":90,"elevation":0},
+      "size": [1,0.38],
+      "height": 0.46,
+      "placedBy": "user"
+     }
+    ],
+    "fixtureOverrides": {},
+    "surfaces": [
+     {"target":{"kind":"exterior","part":"facade"},"material":{"color":"#b9402f"}},
+     {"target":{"kind":"room_walls","roomId":"room_villa0007"},"material":{"color":"#d7e0e8"}}
+    ],
+    "garden": [
+     {
+      "id": "gard_villa0001",
+      "catalogId": "bil",
+      "name": "Bil",
+      "shape": "box",
+      "at": [27.5,5],
+      "size": [4.7,1.85],
+      "rotationDeg": 90,
+      "height": 1.5,
+      "placedBy": "user"
+     },
+     {
+      "id": "gard_villa0002",
+      "catalogId": "loungesoffa",
+      "name": "Loungesoffa",
+      "shape": "box",
+      "at": [3.6,-2.4],
+      "size": [2,0.85],
+      "rotationDeg": 0,
+      "height": 0.72,
+      "onPlatformId": "plat_villa0001",
+      "placedBy": "user"
+     }
+    ]
+   }
+  ]
+ }
+}
