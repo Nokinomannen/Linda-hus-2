@@ -4,8 +4,8 @@
   "id": "flygeln",
   "name": "Flygeln",
   "audience": "privat",
-  "createdAt": "2026-12-02T00:00:00Z",
-  "updatedAt": "2026-12-02T00:00:00Z",
+  "createdAt": "2026-12-03T00:00:00Z",
+  "updatedAt": "2026-12-03T00:00:00Z",
   "locale": "sv-SE",
   "dwelling": "house",
   "geo": {"lat":57.7,"lon":18.4},
@@ -19,7 +19,7 @@
    "mime": "image/jpeg",
    "bytes": 0,
    "storageKey": "",
-   "uploadedAt": "2026-12-02T00:00:00Z",
+   "uploadedAt": "2026-12-03T00:00:00Z",
    "detected": {"kind":"floor_plan","confidence":1,"title":"Annonsens fyra planritningar"},
    "declaredKind": "floor_plan",
    "pages": [{"index":1,"width":1440,"height":1018,"unit":"px","content":"raster","views":[]}]
@@ -30,7 +30,7 @@
    "mime": "application/zip",
    "bytes": 0,
    "storageKey": "",
-   "uploadedAt": "2026-12-02T00:00:00Z",
+   "uploadedAt": "2026-12-03T00:00:00Z",
    "detected": {"kind":"photo","confidence":1,"title":"Annonsens foton"},
    "declaredKind": "photo",
    "pages": [{"index":1,"width":1440,"height":960,"unit":"px","content":"raster","views":[]}]
@@ -40,7 +40,7 @@
  "model": {
   "rev": 1,
   "basedOnAnalysisId": null,
-  "updatedAt": "2026-12-02T00:00:00Z",
+  "updatedAt": "2026-12-03T00:00:00Z",
   "scaleConfirmed": true,
   "house": {
    "frame": {"unit":"m","axes":"x_right_y_up_z_up","origin":"footprint_min_corner","zero":"ground_at_facade","northDeg":0},
@@ -51,9 +51,9 @@
      "status": "verified",
      "confidence": 0.7,
      "basis": "measured",
-     "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+     "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
     },
-    "polygon": [[0,0],[5.836,0],[5.836,13.927],[0,13.927]]
+    "polygon": [[0,0],[10.458,0],[11.385,1.003],[11.385,4.766],[0,4.766]]
    },
    "levels": [
     {
@@ -63,12 +63,12 @@
       "status": "assumed",
       "confidence": 0.6,
       "basis": "inferred",
-      "note": "uppskattat från foton: takhöjden under loftet"
+      "note": "uppskattat från foton: högt i tak upp till nocken"
      },
      "name": "Entréplan",
      "kind": "storey",
      "elevation": 0.15,
-     "ceilingHeight": 2.1,
+     "ceilingHeight": 4.696,
      "slabThickness": 0.2,
      "walls": [
       {
@@ -78,11 +78,11 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [0,0.125],
-       "b": [5.836,0.125],
-       "thickness": 0.25,
+       "a": [0,0.1],
+       "b": [10.458,0.1],
+       "thickness": 0.2,
        "kind": "exterior"
       },
       {
@@ -92,11 +92,11 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [0,13.802],
-       "b": [5.836,13.802],
-       "thickness": 0.25,
+       "a": [10.458,0.1],
+       "b": [11.285,1.003],
+       "thickness": 0.2,
        "kind": "exterior"
       },
       {
@@ -106,11 +106,11 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [0.125,0.25],
-       "b": [0.125,13.677],
-       "thickness": 0.25,
+       "a": [11.285,1.003],
+       "b": [11.285,4.566],
+       "thickness": 0.2,
        "kind": "exterior"
       },
       {
@@ -120,12 +120,55 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [5.711,0.25],
-       "b": [5.711,13.677],
-       "thickness": 0.25,
+       "a": [0,4.666],
+       "b": [11.385,4.666],
+       "thickness": 0.2,
        "kind": "exterior"
+      },
+      {
+       "id": "wall_fly0005",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "a": [0.1,0.2],
+       "b": [0.1,4.566],
+       "thickness": 0.2,
+       "kind": "exterior"
+      },
+      {
+       "id": "wall_fly0006",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "a": [7.437,0.2],
+       "b": [7.437,4.566],
+       "thickness": 0.12,
+       "kind": "interior"
+      },
+      {
+       "id": "wall_fly0007",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "a": [0.2,3.015],
+       "b": [3.13,3.015],
+       "thickness": 0.1,
+       "kind": "interior",
+       "height": 2.15
       },
       {
        "id": "wall_fly0008",
@@ -134,13 +177,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [2.927,10.109],
-       "b": [5.586,10.109],
-       "thickness": 0.12,
+       "a": [3.13,2.377],
+       "b": [3.13,4.566],
+       "thickness": 0.1,
        "kind": "interior",
-       "height": 2.1
+       "height": 2.15
       },
       {
        "id": "wall_fly0009",
@@ -149,40 +192,11 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [3.691,10.109],
-       "b": [3.691,13.677],
-       "thickness": 0.12,
-       "kind": "interior",
-       "height": 2.1
-      },
-      {
-       "id": "wall_fly0010",
-       "prov": {
-        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
-        "status": "verified",
-        "confidence": 0.7,
-        "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
-       },
-       "a": [0.25,4.836],
-       "b": [1.018,4.836],
-       "thickness": 0.12,
-       "kind": "interior"
-      },
-      {
-       "id": "wall_fly0011",
-       "prov": {
-        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
-        "status": "verified",
-        "confidence": 0.7,
-        "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
-       },
-       "a": [4.655,4.836],
-       "b": [5.586,4.836],
-       "thickness": 0.12,
+       "a": [11.185,3.806],
+       "b": [10.829,3.806],
+       "thickness": 0.1,
        "kind": "interior"
       }
      ],
@@ -194,13 +208,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "kind": "window",
-       "wallId": "wall_fly0003",
-       "offset": 2.396,
-       "width": 1.727,
-       "sill": 0.6,
+       "wallId": "wall_fly0001",
+       "offset": 1.162,
+       "width": 1.079,
+       "sill": 0.75,
        "head": 2,
        "panes": 2
       },
@@ -211,15 +225,18 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning",
+        "fields": {"sill":{"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5}}
        },
-       "kind": "window",
-       "wallId": "wall_fly0003",
-       "offset": 7.659,
-       "width": 1.491,
-       "sill": 0.6,
+       "kind": "door",
+       "wallId": "wall_fly0001",
+       "offset": 2.367,
+       "width": 0.807,
+       "sill": 0,
        "head": 2,
-       "panes": 2
+       "swing": {"hinge":"a","side":"left"},
+       "defaultOpen": false,
+       "color": "#f2efe8"
       },
       {
        "id": "open_fly0003",
@@ -228,18 +245,15 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad",
-        "fields": {"sill":{"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5}}
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "kind": "door",
-       "wallId": "wall_fly0003",
-       "offset": 10.769,
-       "width": 0.909,
-       "sill": 0,
+       "kind": "window",
+       "wallId": "wall_fly0001",
+       "offset": 4.919,
+       "width": 1.221,
+       "sill": 0.75,
        "head": 2,
-       "swing": {"hinge":"a","side":"left"},
-       "defaultOpen": false,
-       "color": "#56704f"
+       "panes": 2
       },
       {
        "id": "open_fly0004",
@@ -248,15 +262,15 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "kind": "window",
-       "wallId": "wall_fly0003",
-       "offset": 12.268,
-       "width": 1.364,
-       "sill": 0.9,
+       "wallId": "wall_fly0001",
+       "offset": 9.209,
+       "width": 1.429,
+       "sill": 0.75,
        "head": 2,
-       "panes": 2
+       "panes": 3
       },
       {
        "id": "open_fly0005",
@@ -265,13 +279,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning",
         "fields": {"sill":{"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5}}
        },
        "kind": "door",
-       "wallId": "wall_fly0001",
-       "offset": 0.691,
-       "width": 0.909,
+       "wallId": "wall_fly0002",
+       "offset": 0.612944,
+       "width": 0.75,
        "sill": 0,
        "head": 2,
        "glazing": {"type":"full"},
@@ -285,13 +299,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "kind": "window",
-       "wallId": "wall_fly0001",
-       "offset": 2.427,
-       "width": 1.182,
-       "sill": 0.4,
+       "wallId": "wall_fly0003",
+       "offset": 1.02,
+       "width": 1.014,
+       "sill": 0.6,
        "head": 2,
        "panes": 2
       },
@@ -302,13 +316,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "kind": "window",
-       "wallId": "wall_fly0001",
-       "offset": 4.018,
-       "width": 0.909,
-       "sill": 0.4,
+       "wallId": "wall_fly0003",
+       "offset": 2.252,
+       "width": 0.84,
+       "sill": 0.6,
        "head": 2,
        "panes": 2
       },
@@ -319,14 +333,31 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "kind": "window",
        "wallId": "wall_fly0004",
-       "offset": 11.705,
-       "width": 0.6,
-       "sill": 1.3,
+       "offset": 1.62,
+       "width": 0.535,
+       "sill": 1.2,
        "head": 1.9
+      },
+      {
+       "id": "open_fly0009",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning",
+        "fields": {"sill":{"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5}}
+       },
+       "kind": "opening",
+       "wallId": "wall_fly0006",
+       "offset": 2.096,
+       "width": 2.955,
+       "sill": 0,
+       "head": 2.35
       },
       {
        "id": "open_fly0010",
@@ -335,7 +366,24 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "kind": "window",
+       "wallId": "wall_fly0006",
+       "offset": 2.183,
+       "width": 0.9,
+       "sill": 3.35,
+       "head": 4,
+       "panes": 2
+      },
+      {
+       "id": "open_fly0011",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning",
         "fields": {
          "sill": {"source":{"kind":"default","rule":"door.sill"},"status":"assumed","confidence":0.5},
          "head": {"source":{"kind":"default","rule":"door.head"},"status":"assumed","confidence":0.5}
@@ -343,8 +391,8 @@
        },
        "kind": "door",
        "wallId": "wall_fly0008",
-       "offset": 2.228,
-       "width": 0.819,
+       "offset": 1.789,
+       "width": 0.698,
        "sill": 0,
        "head": 2.1,
        "swing": {"hinge":"a","side":"left"},
@@ -359,13 +407,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "name": "Sovdel",
+       "name": "Sovrum",
        "type": "bedroom",
-       "labelAt": [2.9180000000000006,2.543],
-       "polygon": [[0.25,0.25],[5.586,0.25],[5.586,4.836],[0.25,4.836]],
-       "statedAreaM2": 24.5
+       "labelAt": [9,2],
+       "polygon": [[7.497,0.2],[10.458,0.2],[11.185,1.003],[11.185,4.566],[7.497,4.566]],
+       "statedAreaM2": 15.8
       },
       {
        "id": "room_fly0002",
@@ -374,13 +422,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "name": "Allrum",
+       "name": "Vardagsrum",
        "type": "living",
-       "labelAt": [2.918,7.4725],
-       "polygon": [[0.25,4.836],[5.586,4.836],[5.586,10.109],[0.25,10.109]],
-       "statedAreaM2": 28.1
+       "labelAt": [5.280500000000001,2.383],
+       "polygon": [[3.184,0.2],[7.377,0.2],[7.377,4.566],[3.184,4.566]],
+       "statedAreaM2": 18.3
       },
       {
        "id": "room_fly0003",
@@ -389,13 +437,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "name": "Kök",
        "type": "kitchen",
-       "labelAt": [1.655,12.291],
-       "polygon": [[0.25,10.109],[3.691,10.109],[3.691,13.677],[0.25,13.677]],
-       "statedAreaM2": 12.3
+       "labelAt": [1.7,1.3],
+       "polygon": [[0.2,0.2],[3.184,0.2],[3.184,2.966],[0.2,2.966]],
+       "statedAreaM2": 8.3
       },
       {
        "id": "room_fly0004",
@@ -404,16 +452,29 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "name": "Badrum",
        "type": "bathroom",
-       "labelAt": [4.638500000000001,11.893],
-       "polygon": [[3.691,10.109],[5.586,10.109],[5.586,13.677],[3.691,13.677]],
-       "statedAreaM2": 6.8
+       "labelAt": [1.6375000000000004,3.815],
+       "polygon": [[0.2,3.064],[3.075,3.064],[3.075,4.566],[0.2,4.566]],
+       "statedAreaM2": 4.3
       }
      ],
-     "dividers": [],
+     "dividers": [
+      {
+       "id": "div_fly0001",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "a": [3.184,0.2],
+       "b": [3.184,2.377]
+      }
+     ],
      "columns": [],
      "fixtures": [
       {
@@ -423,12 +484,12 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "catalogId": "bankskap-60",
        "name": "Bänkskåp",
-       "pose": {"at":[3.309,11.327],"rotationDeg":270,"elevation":0},
-       "size": [0.6,0.6],
+       "pose": {"at":[2.83,2.677],"rotationDeg":0,"elevation":0},
+       "size": [0.49,0.6],
        "height": 0.9
       },
       {
@@ -438,13 +499,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "catalogId": "spishall-60",
-       "name": "Spishäll",
-       "pose": {"at":[3.309,12.418],"rotationDeg":270,"elevation":0},
+       "catalogId": "kylfrys",
+       "name": "Kyl och frys",
+       "pose": {"at":[2.285,2.677],"rotationDeg":0,"elevation":0},
        "size": [0.6,0.6],
-       "height": 0.9
+       "height": 1.85
       },
       {
        "id": "fix_fly0003",
@@ -453,12 +514,12 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "catalogId": "diskho",
        "name": "Diskho",
-       "pose": {"at":[3.309,13.509],"rotationDeg":270,"elevation":0},
-       "size": [0.6,0.6],
+       "pose": {"at":[1.707,2.677],"rotationDeg":0,"elevation":0},
+       "size": [0.56,0.6],
        "height": 0.9
       },
       {
@@ -468,13 +529,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "catalogId": "kylfrys",
-       "name": "Kyl och frys",
-       "pose": {"at":[3.309,10.5],"rotationDeg":270,"elevation":0},
-       "size": [0.6,0.6],
-       "height": 1.85
+       "catalogId": "bankskap-60",
+       "name": "Bänkskåp",
+       "pose": {"at":[1.21,2.677],"rotationDeg":0,"elevation":0},
+       "size": [0.44,0.6],
+       "height": 0.9
       },
       {
        "id": "fix_fly0005",
@@ -483,13 +544,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "catalogId": "wc",
-       "name": "WC",
-       "pose": {"at":[4.2,13.347],"rotationDeg":0,"elevation":0},
-       "size": [0.38,0.65],
-       "height": 0.8
+       "catalogId": "spishall-60",
+       "name": "Spis",
+       "pose": {"at":[0.692,2.677],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 0.9
       },
       {
        "id": "fix_fly0006",
@@ -498,12 +559,12 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "catalogId": "tvattstall",
-       "name": "Tvättställ",
-       "pose": {"at":[5.073,13.427],"rotationDeg":0,"elevation":0},
-       "size": [0.5,0.42],
+       "catalogId": "tvattpelare",
+       "name": "Tvättmaskin",
+       "pose": {"at":[2.775,3.37],"rotationDeg":180,"elevation":0},
+       "size": [0.6,0.6],
        "height": 0.85
       },
       {
@@ -513,13 +574,13 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "catalogId": "dusch-80",
-       "name": "Dusch",
-       "pose": {"at":[5.186,11.2],"rotationDeg":270,"elevation":0},
-       "size": [0.8,0.8],
-       "height": 2
+       "catalogId": "wc",
+       "name": "WC",
+       "pose": {"at":[1.881,3.37],"rotationDeg":180,"elevation":0},
+       "size": [0.38,0.62],
+       "height": 0.8
       },
       {
        "id": "fix_fly0008",
@@ -528,13 +589,43 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "catalogId": "tvattstall",
+       "name": "Tvättställ",
+       "pose": {"at":[1.281,3.293],"rotationDeg":180,"elevation":0},
+       "size": [0.47,0.38],
+       "height": 0.85
+      },
+      {
+       "id": "fix_fly0009",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "catalogId": "dusch-80",
+       "name": "Dusch",
+       "pose": {"at":[0.65,4.116],"rotationDeg":0,"elevation":0},
+       "size": [0.85,0.85],
+       "height": 2
+      },
+      {
+       "id": "fix_fly0010",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "catalogId": "braskamin",
-       "name": "Braskamin",
-       "pose": {"at":[1.473,5.2],"rotationDeg":0,"elevation":0},
-       "size": [0.5,0.45],
-       "height": 1.1
+       "name": "Eldstad",
+       "pose": {"at":[7.126,1.194],"rotationDeg":0,"elevation":0},
+       "size": [0.6,0.6],
+       "height": 1.2
       }
      ]
     },
@@ -550,49 +641,35 @@
      "name": "Sovloft",
      "kind": "attic",
      "elevation": 2.45,
-     "ceilingHeight": 2.6,
-     "slabThickness": 0.2,
+     "ceilingHeight": 2.2,
+     "slabThickness": 0.15,
      "walls": [
       {
-       "id": "wall_fly0005",
+       "id": "wall_fly0010",
        "prov": {
         "source": {"kind":"document","documentId":"doc_planritningar","page":1},
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [0,13.802],
-       "b": [5.836,13.802],
-       "thickness": 0.25,
+       "a": [0.1,0.2],
+       "b": [0.1,4.566],
+       "thickness": 0.2,
        "kind": "exterior"
       },
       {
-       "id": "wall_fly0006",
+       "id": "wall_fly0011",
        "prov": {
         "source": {"kind":"document","documentId":"doc_planritningar","page":1},
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [0.125,8.982],
-       "b": [0.125,13.677],
-       "thickness": 0.25,
-       "kind": "exterior"
-      },
-      {
-       "id": "wall_fly0007",
-       "prov": {
-        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
-        "status": "verified",
-        "confidence": 0.7,
-        "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
-       },
-       "a": [5.711,8.982],
-       "b": [5.711,13.677],
-       "thickness": 0.25,
+       "a": [0,0.1],
+       "b": [4.023,0.1],
+       "thickness": 0.2,
        "kind": "exterior"
       },
       {
@@ -602,10 +679,24 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
-       "a": [0.25,9.012],
-       "b": [5.586,9.012],
+       "a": [0,4.666],
+       "b": [4.023,4.666],
+       "thickness": 0.2,
+       "kind": "exterior"
+      },
+      {
+       "id": "wall_fly0013",
+       "prov": {
+        "source": {"kind":"document","documentId":"doc_planritningar","page":1},
+        "status": "verified",
+        "confidence": 0.7,
+        "basis": "measured",
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
+       },
+       "a": [3.993,0.2],
+       "b": [3.993,4.566],
        "thickness": 0.05,
        "kind": "interior",
        "height": 1
@@ -613,20 +704,20 @@
      ],
      "openings": [
       {
-       "id": "open_fly0009",
+       "id": "open_fly0012",
        "prov": {
         "source": {"kind":"document","documentId":"doc_planritningar","page":1},
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "kind": "window",
-       "wallId": "wall_fly0005",
-       "offset": 2.802,
-       "width": 0.775,
-       "sill": 0.5,
-       "head": 1.3
+       "wallId": "wall_fly0010",
+       "offset": 2.102,
+       "width": 0.698,
+       "sill": 0.55,
+       "head": 1.25
       }
      ],
      "rooms": [
@@ -637,19 +728,19 @@
         "status": "verified",
         "confidence": 0.7,
         "basis": "measured",
-        "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+        "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
        },
        "name": "Sovloft",
        "type": "bedroom",
-       "labelAt": [2.9179999999999997,11.329500000000001],
-       "polygon": [[0.25,8.982],[5.586,8.982],[5.586,13.677],[0.25,13.677]],
-       "statedAreaM2": 25.1
+       "labelAt": [2.0815,2.383],
+       "polygon": [[0.2,0.2],[3.963,0.2],[3.963,4.566],[0.2,4.566]],
+       "statedAreaM2": 16.4
       }
      ],
      "dividers": [],
      "columns": [],
      "fixtures": [],
-     "outline": [[0,8.982],[5.836,8.982],[5.836,13.927],[0,13.927]]
+     "outline": [[0,0],[4.023,0],[4.023,4.766],[0,4.766]]
     }
    ],
    "stairs": [
@@ -660,28 +751,27 @@
       "status": "verified",
       "confidence": 0.7,
       "basis": "measured",
-      "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+      "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
      },
      "fromLevelId": "lvl_entre",
      "toLevelId": "lvl_loft",
-     "riserCount": 11,
-     "well": [[3.873,9.046],[2.173,9.046],[2.173,9.808],[3.873,9.808]],
+     "riserCount": 10,
+     "well": [[3.937,3.468],[3.937,1.677],[3.204,1.677],[3.204,3.468]],
      "geometry": {
       "kind": "explicit",
       "steps": [
-       {"polygon":[[3.873,9.808],[3.703,9.808],[3.703,9.046],[3.873,9.046]],"top":0.2091},
-       {"polygon":[[3.703,9.808],[3.533,9.808],[3.533,9.046],[3.703,9.046]],"top":0.4182},
-       {"polygon":[[3.533,9.808],[3.363,9.808],[3.363,9.046],[3.533,9.046]],"top":0.6273},
-       {"polygon":[[3.363,9.808],[3.193,9.808],[3.193,9.046],[3.363,9.046]],"top":0.8364},
-       {"polygon":[[3.193,9.808],[3.023,9.808],[3.023,9.046],[3.193,9.046]],"top":1.0455},
-       {"polygon":[[3.023,9.808],[2.853,9.808],[2.853,9.046],[3.023,9.046]],"top":1.2545},
-       {"polygon":[[2.853,9.808],[2.683,9.808],[2.683,9.046],[2.853,9.046]],"top":1.4636},
-       {"polygon":[[2.683,9.808],[2.513,9.808],[2.513,9.046],[2.683,9.046]],"top":1.6727},
-       {"polygon":[[2.513,9.808],[2.343,9.808],[2.343,9.046],[2.513,9.046]],"top":1.8818},
-       {"polygon":[[2.343,9.808],[2.173,9.808],[2.173,9.046],[2.343,9.046]],"top":2.0909}
+       {"polygon":[[3.204,3.468],[3.204,3.269],[3.937,3.269],[3.937,3.468]],"top":0.23},
+       {"polygon":[[3.204,3.269],[3.204,3.07],[3.937,3.07],[3.937,3.269]],"top":0.46},
+       {"polygon":[[3.204,3.07],[3.204,2.871],[3.937,2.871],[3.937,3.07]],"top":0.69},
+       {"polygon":[[3.204,2.871],[3.204,2.672],[3.937,2.672],[3.937,2.871]],"top":0.92},
+       {"polygon":[[3.204,2.672],[3.204,2.473],[3.937,2.473],[3.937,2.672]],"top":1.15},
+       {"polygon":[[3.204,2.473],[3.204,2.274],[3.937,2.274],[3.937,2.473]],"top":1.38},
+       {"polygon":[[3.204,2.274],[3.204,2.075],[3.937,2.075],[3.937,2.274]],"top":1.61},
+       {"polygon":[[3.204,2.075],[3.204,1.876],[3.937,1.876],[3.937,2.075]],"top":1.84},
+       {"polygon":[[3.204,1.876],[3.204,1.677],[3.937,1.677],[3.937,1.876]],"top":2.07}
       ]
      },
-     "railings": [[[2.173,9.808],[3.873,9.808]],[[3.873,9.808],[3.873,9.046]]]
+     "railings": [[[3.937,1.677],[3.937,3.468]]]
     }
    ],
    "roofBodies": [
@@ -696,11 +786,31 @@
      },
      "role": "main",
      "shape": "gable",
-     "outline": [[0,0],[5.836,0],[5.836,13.927],[0,13.927]],
+     "outline": [[0,0],[7.497,0],[7.497,4.766],[0,4.766]],
+     "ridgeDeg": 0,
+     "pitchDeg": 42,
+     "eaveHeight": 2.55,
+     "overhang": {"eave":0.3,"gable":0.2},
+     "thickness": 0.25,
+     "cutouts": []
+    },
+    {
+     "id": "roof_tillbyggnad",
+     "prov": {
+      "source": {"kind":"document","documentId":"doc_bilder","page":1},
+      "status": "assumed",
+      "confidence": 0.6,
+      "basis": "inferred",
+      "note": "uppskattat från foton: tillbyggnadens flacka tak"
+     },
+     "role": "main",
+     "shape": "shed",
+     "outline": [[7.497,0],[11.385,0],[11.385,4.766],[7.497,4.766]],
      "ridgeDeg": 90,
-     "pitchDeg": 38,
-     "eaveHeight": 2.85,
-     "overhang": {"eave":0.3,"gable":0.25},
+     "lowSide": "right",
+     "pitchDeg": 9,
+     "eaveHeight": 2.65,
+     "overhang": {"eave":0.3,"gable":0.2},
      "thickness": 0.25,
      "cutouts": []
     }
@@ -715,11 +825,20 @@
        "status": "verified",
        "confidence": 0.7,
        "basis": "measured",
-       "note": "mätt i pixlar på annonsens planritning, skalan uppskattad"
+       "note": "mätt i pixlar på annonsens planritning, skalan kontrollerad mot fast inredning"
       },
       "kind": "terrace",
       "levelId": "lvl_entre",
-      "polygon": [[5.836,0],[5.836,-1.982],[0.164,-1.982],[-1.673,-0.618],[-1.673,3.655],[0,3.655],[0,0]],
+      "polygon": [
+       [8.408,0],
+       [8.408,-1.363],
+       [11.865,-1.363],
+       [13.01,0.131],
+       [13.01,4.766],
+       [11.385,4.766],
+       [11.385,1.003],
+       [10.458,0]
+      ],
       "floorZ": 0.12,
       "slabThickness": 0.12,
       "deck": {"surface":"deck-wood","color":"#9c8466"},
@@ -734,23 +853,23 @@
        "status": "assumed",
        "confidence": 0.6,
        "basis": "inferred",
-       "note": "uppskattat från foton: rökrörets läge"
+       "note": "uppskattat från foton: skorstenen vid gamla gaveln"
       },
-      "at": [1.473,5.2],
-      "size": [0.22,0.22],
-      "shape": "round",
-      "bottomZ": 4,
-      "topZ": 5.9,
+      "at": [7.087,1.833],
+      "size": [0.4,0.4],
+      "shape": "rect",
+      "bottomZ": 3.9,
+      "topZ": 5.596,
       "color": "#2a2a2a",
       "surface": "metal-steel"
      }
     ],
     "materials": {
      "facade": {"color":"#f2efe8","surface":"render"},
-     "roof": {"color":"#2d3034"},
+     "roof": {"color":"#2d3034","note":"betongpannor, svarta"},
      "plinth": {"color":"#a29d93"},
-     "frames": {"color":"#3b2a22"},
-     "door": {"color":"#56704f"},
+     "frames": {"color":"#4a5a46","note":"gröna fönsterbågar"},
+     "door": {"color":"#f2efe8"},
      "gutters": {"color":"#2d3034"},
      "flashing": {"color":"#2d3034"}
     },
@@ -770,7 +889,7 @@
     "rotationDeg": 0,
     "elevation": 0,
     "prov": {
-     "source": {"kind":"user","at":"2026-12-02T00:00:00Z"},
+     "source": {"kind":"user","at":"2026-12-03T00:00:00Z"},
      "status": "assumed",
      "confidence": 0.5,
      "note": "antaget: flygelns läge på tomten"
@@ -779,7 +898,7 @@
    "plot": {
     "id": "plot_fly0001",
     "prov": {
-     "source": {"kind":"user","at":"2026-12-02T00:00:00Z"},
+     "source": {"kind":"user","at":"2026-12-03T00:00:00Z"},
      "status": "assumed",
      "confidence": 0.5,
      "note": "antaget: tomten är förenklad"
@@ -800,11 +919,11 @@
       "note": "uppskattat från foton: husets läge"
      },
      "kind": "house",
-     "polygon": [[-7.945,5],[4,5],[4,12.545],[-7.945,12.545]],
-     "height": 7.1,
+     "polygon": [[-5.447,7],[7,7],[7,15.047],[-5.447,15.047]],
+     "height": 5.994,
      "roof": {"shape":"gabled","ridgeDeg":0},
      "color": "#efebe1",
-     "roofColor": "#3b3f44"
+     "roofColor": "#4a4e52"
     }
    ],
    "roads": [],
@@ -814,7 +933,7 @@
     {
      "id": "site_fly0001",
      "prov": {
-      "source": {"kind":"user","at":"2026-12-02T00:00:00Z"},
+      "source": {"kind":"user","at":"2026-12-03T00:00:00Z"},
       "status": "assumed",
       "confidence": 0.5,
       "note": "antaget: tomten är förenklad"
@@ -833,63 +952,63 @@
    {
     "id": "idea_start",
     "name": "Första möbleringen",
-    "createdAt": "2026-12-02T00:00:00Z",
-    "updatedAt": "2026-12-02T00:00:00Z",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "updatedAt": "2026-12-03T00:00:00Z",
     "createdBy": "user",
     "modelRev": 1,
     "furniture": [
      {
       "id": "furn_fly0001",
-      "catalogId": "dubbelsang-180",
+      "catalogId": "sang-140",
       "name": "Säng",
       "levelId": "lvl_entre",
-      "pose": {"at":[2.918,1.28],"rotationDeg":180,"elevation":0},
-      "size": [1.8,2.05],
+      "pose": {"at":[9.4,3.516],"rotationDeg":0,"elevation":0},
+      "size": [1.4,2.05],
       "height": 0.5,
       "placedBy": "ai",
       "params": {"guess":true}
      },
      {
       "id": "furn_fly0002",
-      "catalogId": "soffa-3",
-      "name": "Soffa",
+      "catalogId": "fatolj",
+      "name": "Fåtölj",
       "levelId": "lvl_entre",
-      "pose": {"at":[5.126,6.4],"rotationDeg":270,"elevation":0},
-      "size": [2.1,0.9],
+      "pose": {"at":[8.3,1],"rotationDeg":180,"elevation":0},
+      "size": [0.75,0.8],
       "height": 0.8,
       "placedBy": "ai",
       "params": {"guess":true}
      },
      {
       "id": "furn_fly0003",
+      "catalogId": "soffa-3",
+      "name": "Soffa",
+      "levelId": "lvl_entre",
+      "pose": {"at":[5.3,4.106],"rotationDeg":0,"elevation":0},
+      "size": [2.1,0.9],
+      "height": 0.8,
+      "placedBy": "ai",
+      "params": {"guess":true}
+     },
+     {
+      "id": "furn_fly0004",
       "catalogId": "soffbord",
       "name": "Soffbord",
       "levelId": "lvl_entre",
-      "pose": {"at":[3.986,6.4],"rotationDeg":270,"elevation":0},
+      "pose": {"at":[5.3,3.066],"rotationDeg":0,"elevation":0},
       "size": [1.2,0.6],
       "height": 0.42,
       "placedBy": "ai",
       "params": {"guess":true}
      },
      {
-      "id": "furn_fly0004",
+      "id": "furn_fly0005",
       "catalogId": "matbord-4",
       "name": "Matbord",
       "levelId": "lvl_entre",
-      "pose": {"at":[1.2,8.6],"rotationDeg":90,"elevation":0},
+      "pose": {"at":[4.6,1.3],"rotationDeg":0,"elevation":0},
       "size": [1.4,0.8],
       "height": 0.74,
-      "placedBy": "ai",
-      "params": {"guess":true}
-     },
-     {
-      "id": "furn_fly0005",
-      "catalogId": "stol",
-      "name": "Stol",
-      "levelId": "lvl_entre",
-      "pose": {"at":[1.9,8.25],"rotationDeg":270,"elevation":0},
-      "size": [0.45,0.5],
-      "height": 0.82,
       "placedBy": "ai",
       "params": {"guess":true}
      },
@@ -898,7 +1017,7 @@
       "catalogId": "stol",
       "name": "Stol",
       "levelId": "lvl_entre",
-      "pose": {"at":[1.9,8.95],"rotationDeg":270,"elevation":0},
+      "pose": {"at":[4.25,0.7],"rotationDeg":180,"elevation":0},
       "size": [0.45,0.5],
       "height": 0.82,
       "placedBy": "ai",
@@ -906,10 +1025,43 @@
      },
      {
       "id": "furn_fly0007",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_entre",
+      "pose": {"at":[4.95,0.7],"rotationDeg":180,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "ai",
+      "params": {"guess":true}
+     },
+     {
+      "id": "furn_fly0008",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_entre",
+      "pose": {"at":[4.25,1.9],"rotationDeg":0,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "ai",
+      "params": {"guess":true}
+     },
+     {
+      "id": "furn_fly0009",
+      "catalogId": "stol",
+      "name": "Stol",
+      "levelId": "lvl_entre",
+      "pose": {"at":[4.95,1.9],"rotationDeg":0,"elevation":0},
+      "size": [0.45,0.5],
+      "height": 0.82,
+      "placedBy": "ai",
+      "params": {"guess":true}
+     },
+     {
+      "id": "furn_fly0010",
       "catalogId": "dubbelsang-180",
       "name": "Dubbelsäng",
       "levelId": "lvl_loft",
-      "pose": {"at":[2.918,12.647],"rotationDeg":0,"elevation":0},
+      "pose": {"at":[1.25,2.383],"rotationDeg":90,"elevation":0},
       "size": [1.8,2.05],
       "height": 0.5,
       "placedBy": "ai",
